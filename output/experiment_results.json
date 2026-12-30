@@ -1,0 +1,449 @@
+{
+  "run_time": "2026-12-29 10:15:32",
+  "dataset": "D:\\去ai特征项目\\美食\\data\\processed\\food_dataset.json",
+  "profile": "D:\\去ai特征项目\\美食\\code\\config\\taste_profile.json",
+  "topk": 12,
+  "budget": 60.0,
+  "total_records": 55,
+  "candidates": 49,
+  "dropped": 6,
+  "environment": {
+    "python": "3.13",
+    "sklearn": "TF-IDF(char_wb 2-4gram) + TruncatedSVD",
+    "llm": "Ollama 0.40.26 / Qwen3.5 9B Q4_K_M (num_batch=2, ctx 4096)",
+    "embed_api": "/api/embed 不可用，故嵌入层使用本地可复现稠密向量"
+  },
+  "groups": {
+    "E1": {
+      "desc": "纯价格排序基线（无嵌入/规则/LLM）",
+      "weights": {
+        "taste_sim": 0.0,
+        "value_score": 1.0,
+        "rule_score": 0.0,
+        "llm_score": 0.0
+      },
+      "embed_backend": "tfidf_svd(char_wb2-4, dim=49, seed=42)",
+      "llm_status": "unavailable",
+      "llm_seconds": 0.0,
+      "elapsed_seconds": 0.13,
+      "metrics": {
+        "topk": 12,
+        "taste_sim_mean": 0.5024,
+        "value_score_mean": 0.6391,
+        "price_mean": 16.33,
+        "price_max": 20.0,
+        "within_budget_rate": 1.0,
+        "recommended_count": 5,
+        "flavor_coverage": 37,
+        "top_ids": [
+          "HY007",
+          "HY023",
+          "HY046",
+          "HY011",
+          "HY017",
+          "HY001",
+          "HY002",
+          "HY003",
+          "HY004",
+          "HY005",
+          "HY006",
+          "HY008"
+        ],
+        "top_names": [
+          "紫竹林卤粉",
+          "罗记鱼粉",
+          "李字号臭豆腐",
+          "322猪肉米粉铺",
+          "紫巾米粉",
+          "华新胖子鱼粉(衡阳总店)",
+          "母记渣江米粉",
+          "杨福桥鱼粉",
+          "板桥鱼粉",
+          "西湖鱼粉",
+          "彭海军鱼粉",
+          "少凤卤粉"
+        ],
+        "jaccard_vs_E4": 0.5,
+        "spearman_vs_E4": 0.0399
+      }
+    },
+    "E2": {
+      "desc": "关键词规则基线（无嵌入/LLM）",
+      "weights": {
+        "taste_sim": 0.0,
+        "value_score": 0.3,
+        "rule_score": 0.7,
+        "llm_score": 0.0
+      },
+      "embed_backend": "tfidf_svd(char_wb2-4, dim=49, seed=42)",
+      "llm_status": "unavailable",
+      "llm_seconds": 0.0,
+      "elapsed_seconds": 0.12,
+      "metrics": {
+        "topk": 12,
+        "taste_sim_mean": 0.4779,
+        "value_score_mean": 0.6391,
+        "price_mean": 16.33,
+        "price_max": 20.0,
+        "within_budget_rate": 1.0,
+        "recommended_count": 5,
+        "flavor_coverage": 39,
+        "top_ids": [
+          "HY001",
+          "HY006",
+          "HY003",
+          "HY023",
+          "HY011",
+          "HY004",
+          "HY005",
+          "HY002",
+          "HY018",
+          "HY017",
+          "HY046",
+          "HY007"
+        ],
+        "top_names": [
+          "华新胖子鱼粉(衡阳总店)",
+          "彭海军鱼粉",
+          "杨福桥鱼粉",
+          "罗记鱼粉",
+          "322猪肉米粉铺",
+          "板桥鱼粉",
+          "西湖鱼粉",
+          "母记渣江米粉",
+          "生汆记",
+          "紫巾米粉",
+          "李字号臭豆腐",
+          "紫竹林卤粉"
+        ],
+        "jaccard_vs_E4": 0.4118,
+        "spearman_vs_E4": -0.0133
+      }
+    },
+    "E3": {
+      "desc": "TF-IDF+SVD 向量嵌入 + 规则（无 LLM）",
+      "weights": {
+        "taste_sim": 0.5,
+        "value_score": 0.3,
+        "rule_score": 0.2,
+        "llm_score": 0.0
+      },
+      "embed_backend": "tfidf_svd(char_wb2-4, dim=49, seed=42)",
+      "llm_status": "unavailable",
+      "llm_seconds": 0.0,
+      "elapsed_seconds": 0.12,
+      "metrics": {
+        "topk": 12,
+        "taste_sim_mean": 0.6531,
+        "value_score_mean": 0.6075,
+        "price_mean": 16.2,
+        "price_max": 20.0,
+        "within_budget_rate": 1.0,
+        "recommended_count": 5,
+        "flavor_coverage": 32,
+        "top_ids": [
+          "HY001",
+          "HY010",
+          "HY009",
+          "HY023",
+          "HY004",
+          "HY005",
+          "HY007",
+          "HY008",
+          "HY013",
+          "HY046",
+          "HY017",
+          "HY050"
+        ],
+        "top_names": [
+          "华新胖子鱼粉(衡阳总店)",
+          "红鼻子卤粉",
+          "姐妹卤粉",
+          "罗记鱼粉",
+          "板桥鱼粉",
+          "西湖鱼粉",
+          "紫竹林卤粉",
+          "少凤卤粉",
+          "周笑爷鸡汤米粉",
+          "李字号臭豆腐",
+          "紫巾米粉",
+          "世代珍汤"
+        ],
+        "jaccard_vs_E4": 0.7143,
+        "spearman_vs_E4": 0.8979
+      }
+    },
+    "E4": {
+      "desc": "完整方法：向量嵌入 + 规则 + 本地开源大模型语义重排",
+      "weights": {
+        "taste_sim": 0.4,
+        "value_score": 0.25,
+        "rule_score": 0.15,
+        "llm_score": 0.2
+      },
+      "embed_backend": "tfidf_svd(char_wb2-4, dim=49, seed=42)",
+      "llm_status": "ok",
+      "llm_seconds": 22.01,
+      "elapsed_seconds": 22.19,
+      "metrics": {
+        "topk": 12,
+        "taste_sim_mean": 0.6629,
+        "value_score_mean": 0.5754,
+        "price_mean": 16.25,
+        "price_max": 20.0,
+        "within_budget_rate": 1.0,
+        "recommended_count": 4,
+        "flavor_coverage": 34,
+        "top_ids": [
+          "HY001",
+          "HY010",
+          "HY023",
+          "HY009",
+          "HY007",
+          "HY004",
+          "HY005",
+          "HY008",
+          "HY017",
+          "HY002",
+          "HY015",
+          "HY013"
+        ],
+        "top_names": [
+          "华新胖子鱼粉(衡阳总店)",
+          "红鼻子卤粉",
+          "罗记鱼粉",
+          "姐妹卤粉",
+          "紫竹林卤粉",
+          "板桥鱼粉",
+          "西湖鱼粉",
+          "少凤卤粉",
+          "紫巾米粉",
+          "母记渣江米粉",
+          "贺氏筒子骨头鲜粉",
+          "周笑爷鸡汤米粉"
+        ],
+        "jaccard_vs_E4": 1.0,
+        "spearman_vs_E4": 1.0,
+        "spearman_vs_E3": 0.8979
+      }
+    },
+    "S1": {
+      "desc": "口味权重降到 0.2（性价比主导）",
+      "weights": {
+        "taste_sim": 0.2,
+        "value_score": 0.5,
+        "rule_score": 0.3,
+        "llm_score": 0.0
+      },
+      "embed_backend": "tfidf_svd(char_wb2-4, dim=49, seed=42)",
+      "llm_status": "unavailable",
+      "llm_seconds": 0.0,
+      "elapsed_seconds": 0.16,
+      "metrics": {
+        "topk": 12,
+        "taste_sim_mean": 0.4829,
+        "value_score_mean": 0.6391,
+        "price_mean": 16.33,
+        "price_max": 20.0,
+        "within_budget_rate": 1.0,
+        "recommended_count": 5,
+        "flavor_coverage": 38,
+        "top_ids": [
+          "HY001",
+          "HY023",
+          "HY007",
+          "HY046",
+          "HY017",
+          "HY011",
+          "HY006",
+          "HY004",
+          "HY005",
+          "HY002",
+          "HY003",
+          "HY050"
+        ],
+        "top_names": [
+          "华新胖子鱼粉(衡阳总店)",
+          "罗记鱼粉",
+          "紫竹林卤粉",
+          "李字号臭豆腐",
+          "紫巾米粉",
+          "322猪肉米粉铺",
+          "彭海军鱼粉",
+          "板桥鱼粉",
+          "西湖鱼粉",
+          "母记渣江米粉",
+          "杨福桥鱼粉",
+          "世代珍汤"
+        ],
+        "jaccard_vs_E4": 0.4118,
+        "spearman_vs_E4": 0.2606
+      }
+    },
+    "S2": {
+      "desc": "口味权重升到 0.6（口味主导）",
+      "weights": {
+        "taste_sim": 0.6,
+        "value_score": 0.2,
+        "rule_score": 0.2,
+        "llm_score": 0.0
+      },
+      "embed_backend": "tfidf_svd(char_wb2-4, dim=49, seed=42)",
+      "llm_status": "unavailable",
+      "llm_seconds": 0.0,
+      "elapsed_seconds": 0.17,
+      "metrics": {
+        "topk": 12,
+        "taste_sim_mean": 0.6761,
+        "value_score_mean": 0.5445,
+        "price_mean": 15.67,
+        "price_max": 20.0,
+        "within_budget_rate": 1.0,
+        "recommended_count": 3,
+        "flavor_coverage": 35,
+        "top_ids": [
+          "HY001",
+          "HY010",
+          "HY009",
+          "HY023",
+          "HY004",
+          "HY005",
+          "HY008",
+          "HY013",
+          "HY007",
+          "HY050",
+          "HY002",
+          "HY015"
+        ],
+        "top_names": [
+          "华新胖子鱼粉(衡阳总店)",
+          "红鼻子卤粉",
+          "姐妹卤粉",
+          "罗记鱼粉",
+          "板桥鱼粉",
+          "西湖鱼粉",
+          "少凤卤粉",
+          "周笑爷鸡汤米粉",
+          "紫竹林卤粉",
+          "世代珍汤",
+          "母记渣江米粉",
+          "贺氏筒子骨头鲜粉"
+        ],
+        "jaccard_vs_E4": 0.8462,
+        "spearman_vs_E4": 0.8242
+      }
+    },
+    "R1": {
+      "desc": "SVD seed=7",
+      "weights": {
+        "taste_sim": 0.5,
+        "value_score": 0.3,
+        "rule_score": 0.2,
+        "llm_score": 0.0
+      },
+      "embed_backend": "tfidf_svd(char_wb2-4, dim=49, seed=7)",
+      "llm_status": "unavailable",
+      "llm_seconds": 0.0,
+      "elapsed_seconds": 0.16,
+      "metrics": {
+        "topk": 12,
+        "taste_sim_mean": 0.6531,
+        "value_score_mean": 0.6075,
+        "price_mean": 16.2,
+        "price_max": 20.0,
+        "within_budget_rate": 1.0,
+        "recommended_count": 5,
+        "flavor_coverage": 32,
+        "top_ids": [
+          "HY001",
+          "HY010",
+          "HY009",
+          "HY023",
+          "HY004",
+          "HY005",
+          "HY007",
+          "HY008",
+          "HY013",
+          "HY046",
+          "HY017",
+          "HY050"
+        ],
+        "top_names": [
+          "华新胖子鱼粉(衡阳总店)",
+          "红鼻子卤粉",
+          "姐妹卤粉",
+          "罗记鱼粉",
+          "板桥鱼粉",
+          "西湖鱼粉",
+          "紫竹林卤粉",
+          "少凤卤粉",
+          "周笑爷鸡汤米粉",
+          "李字号臭豆腐",
+          "紫巾米粉",
+          "世代珍汤"
+        ],
+        "jaccard_vs_E4": 0.7143,
+        "spearman_vs_E4": 0.8979
+      }
+    },
+    "R2": {
+      "desc": "SVD seed=2024",
+      "weights": {
+        "taste_sim": 0.5,
+        "value_score": 0.3,
+        "rule_score": 0.2,
+        "llm_score": 0.0
+      },
+      "embed_backend": "tfidf_svd(char_wb2-4, dim=49, seed=2024)",
+      "llm_status": "unavailable",
+      "llm_seconds": 0.0,
+      "elapsed_seconds": 0.16,
+      "metrics": {
+        "topk": 12,
+        "taste_sim_mean": 0.6531,
+        "value_score_mean": 0.6075,
+        "price_mean": 16.2,
+        "price_max": 20.0,
+        "within_budget_rate": 1.0,
+        "recommended_count": 5,
+        "flavor_coverage": 32,
+        "top_ids": [
+          "HY001",
+          "HY010",
+          "HY009",
+          "HY023",
+          "HY004",
+          "HY005",
+          "HY007",
+          "HY008",
+          "HY013",
+          "HY046",
+          "HY017",
+          "HY050"
+        ],
+        "top_names": [
+          "华新胖子鱼粉(衡阳总店)",
+          "红鼻子卤粉",
+          "姐妹卤粉",
+          "罗记鱼粉",
+          "板桥鱼粉",
+          "西湖鱼粉",
+          "紫竹林卤粉",
+          "少凤卤粉",
+          "周笑爷鸡汤米粉",
+          "李字号臭豆腐",
+          "紫巾米粉",
+          "世代珍汤"
+        ],
+        "jaccard_vs_E4": 0.7143,
+        "spearman_vs_E4": 0.8979
+      }
+    }
+  },
+  "stability": {
+    "R1_vs_E3_topk_overlap": 1.0,
+    "R2_vs_E3_topk_overlap": 1.0,
+    "R1_vs_R2_topk_overlap": 1.0
+  },
+  "elapsed_seconds": 23.23
+}

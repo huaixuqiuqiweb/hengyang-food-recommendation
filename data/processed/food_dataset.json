@@ -1,0 +1,826 @@
+{
+  "meta": {
+    "dataset_name": "衡阳特产与特色美食门店数据集",
+    "schema_version": "1.0",
+    "generated_at": "2026-12-29 10:02:58",
+    "source_count": 22,
+    "record_count": 18,
+    "compliance": "公开来源、研究性引用、个人信息零采集、已脱敏",
+    "region_filter": {
+      "rule": "仅保留 district 非空、可归属到具体行政区的记录（视为有确定位置）；区域未标注者及人工核验确认不存在或重复的门店一并剔除，未推测填充任何区域或坐标",
+      "before": 53,
+      "after": 18,
+      "removed": 35,
+      "removed_ids": [
+        "HY002",
+        "HY004",
+        "HY005",
+        "HY008",
+        "HY009",
+        "HY010",
+        "HY012",
+        "HY013",
+        "HY014",
+        "HY015",
+        "HY016",
+        "HY017",
+        "HY019",
+        "HY020",
+        "HY021",
+        "HY022",
+        "HY023",
+        "HY026",
+        "HY028",
+        "HY030",
+        "HY031",
+        "HY032",
+        "HY033",
+        "HY035",
+        "HY036",
+        "HY040",
+        "HY046",
+        "HY047",
+        "HY048",
+        "HY049",
+        "HY050",
+        "HY051",
+        "HY055",
+        "HY025",
+        "HY042"
+      ],
+      "geo_note": "保留记录坐标仍为行政区中心近似(GCJ-02)，非门牌精确定位",
+      "manual_verification": [
+        {
+          "id": "HY025",
+          "name": "花木兰",
+          "district": "衡阳县",
+          "reason": "用户手动查询确认该店不存在；原文为公私合营时期形成的渣江米粉历史品牌，未说明现存状态（confidence=低）",
+          "note": "原始采集资料 data/raw/src_18.md 与 manifest.json 作为溯源留痕保留，不删除、不改写"
+        },
+        {
+          "id": "HY042",
+          "name": "南岳福缘素菜馆",
+          "district": "南岳区",
+          "reason": "用户手动查询确认与「福缘素斋堂」(HY041) 为同一家，按重复项删除最后一个",
+          "kept": "HY041 福缘素斋堂",
+          "note": "原始采集资料 data/raw/src_06.md 作为溯源留痕保留，不删除、不改写"
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "HY001",
+      "name": "华新胖子鱼粉(衡阳总店)",
+      "address": "蒸湘区白云路与紫云北街交叉口金星小区门面1号（国大药房旁）",
+      "district": "蒸湘区",
+      "avg_price": 20.0,
+      "price_basis": "人均，取 src_22 去哪儿POI「20元」与 src_21 大众点评必吃榜「¥20/人」一致值；冲突值见 quality_report.price_conflicts",
+      "flavor": "鲜辣浓汤、鱼汤奶白醇厚鲜而不腥，活鱼现杀现煮，甄选渣江细粉细软爽滑吸汤",
+      "taste_tags": [
+        "鲜",
+        "辣",
+        "浓汤"
+      ],
+      "background": "以猪头肉、鸡爪、雄鱼等遵循大火沸煮1小时、中火焖熬4小时、小火慢煨3小时共八小时熬制浓汤，采用敞开式厨房；所用地道渣江细粉出自衡阳县，渣江米粉为当地标志性美食，十八道古法工序、2022年列入「湖南老字号」名录",
+      "category": "米粉",
+      "specialty": "黄沙古鱼粉、鱼杂粉、雄鱼头汤粉、草鱼粉、血鸭拌粉",
+      "honors": [
+        "必比登2027",
+        "大众点评必吃榜2026"
+      ],
+      "lat": 26.889,
+      "lng": 112.563,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "http://www.e0734.com/c/2026/12/03/31-696943.html",
+        "https://www.hengyang.gov.cn/swlsj/xxgk/gzdt/dt/20261125/i3995163.html",
+        "https://www.hunantoday.cn/news/xhn/202607/33201255.html",
+        "https://thepaper.cn/newsDetail_forward_28881254",
+        "https://m.hy.bendibao.com/tour/20690.shtm",
+        "https://m.dianping.com/an/ranklist/musteat2023/page/index?notitlebar=1&ranktype=3&cityid=194",
+        "https://you.ctrip.com/food/hengyang864/16695423-dianping.html"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY003",
+      "name": "杨福桥鱼粉",
+      "address": "珠晖区苗圃广场边、保卫里附近（出门即苗圃公园，距建湘约一公里；无门牌）",
+      "district": "珠晖区",
+      "avg_price": null,
+      "price_basis": "未获取",
+      "flavor": "雄鱼头粉浓鲜厚重、汤色奶白；草鱼粉清爽滑嫩、汤清味鲜；生汆肉蛋粉温润家常",
+      "taste_tags": [
+        "鲜",
+        "浓汤",
+        "清淡"
+      ],
+      "background": "雄鱼头粉以鲜活雄鱼头煎香后加姜片、湖之酒焖煮再冲入高汤慢熬；湖之酒古称酃酒，是衡阳菜「三件宝」之一的地方名酒，西渡湖之酒为国家地理标志保护产品；保卫里是衡阳抗战历史见证地之一",
+      "category": "米粉",
+      "specialty": "雄鱼头粉、草鱼粉、生汆肉蛋粉",
+      "honors": [
+        "必比登2027"
+      ],
+      "lat": 26.9026,
+      "lng": 112.6238,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "http://www.e0734.com/c/2026/12/03/31-696943.html",
+        "https://www.hengyang.gov.cn/swlsj/xxgk/gzdt/dt/20261125/i3995163.html"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY006",
+      "name": "彭海军鱼粉",
+      "address": "蒸湘区白云路与紫云北街交叉口一带（与华新胖子鱼粉相邻；无独立门牌）",
+      "district": "蒸湘区",
+      "avg_price": null,
+      "price_basis": "未获取",
+      "flavor": "鱼肉大块、无土腥味，汤浓味鲜",
+      "taste_tags": [
+        "鲜",
+        "浓汤"
+      ],
+      "background": "衡阳鱼粉为本地特色早餐与「粉三绝」之一；曾入围大众点评2024年「必吃榜」的街头烟火小店",
+      "category": "米粉",
+      "specialty": "大块鱼肉鱼粉",
+      "honors": [
+        "大众点评必吃榜2024"
+      ],
+      "lat": 26.891,
+      "lng": 112.565,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://www.hunantoday.cn/news/xhn/202607/33201255.html",
+        "https://www.hengyang.gov.cn/xxgk/dtxx/hydt/20240529/i3382145.html",
+        "https://m.hy.bendibao.com/tour/20690.shtm",
+        "https://you.ctrip.com/food/hengyang864/16695423-dianping.html"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY007",
+      "name": "紫竹林卤粉",
+      "address": "衡阳火车站旁起家（1995年首家店）；政府公开清单列为雁峰区特色食品，无街道门牌",
+      "district": "雁峰区",
+      "avg_price": 12.0,
+      "price_basis": "单品，src_05「卤粉12块钱一大碗」，非人均；无其他来源价格",
+      "flavor": "卤香浓郁、卤水拌粉超入味，米粉滑嫩，卤香扑鼻",
+      "taste_tags": [
+        "卤香",
+        "鲜"
+      ],
+      "background": "由桂林米粉改良而来，加重卤汁酱香口味、增加卤水用量，是衡阳借「外来粉」丰富本土餐饮文化的代表；紫竹林卤粉列入政府公开的雁峰区特色食品清单",
+      "category": "米粉",
+      "specialty": "卤粉",
+      "honors": [],
+      "lat": 26.8772,
+      "lng": 112.5984,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://www.hunantoday.cn/news/xhn/202607/33201255.html",
+        "https://thepaper.cn/newsDetail_forward_28881254",
+        "https://m.hy.bendibao.com/tour/20690.shtm",
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY011",
+      "name": "322猪肉米粉铺",
+      "address": "蒸湘区解放大道43号322室（src_12 另记「蒸湘区林隐假日大酒店附近」）",
+      "district": "蒸湘区",
+      "avg_price": 17.0,
+      "price_basis": "人均，src_14「人均消费：17元」；其余来源未提供价格",
+      "flavor": "整鸡高汤鲜香浓郁，粉条弹牙细腻，当日鲜猪肉码料厚足",
+      "taste_tags": [
+        "鲜",
+        "浓汤"
+      ],
+      "background": "连锁粉店，开放式厨房，店内老照片与方言标语讲述衡阳故事；杀猪粉由郴州杀猪粉改良为柴土灶大锅烹煮，融入衡阳传统「杀年猪」民俗；湖南卫视专访品牌",
+      "category": "米粉",
+      "specialty": "碎肉粉、杀猪粉、筒子骨粉、原汤排骨粉、墨鱼猪肚粉、酸辣生汆牛肉粉",
+      "honors": [
+        "大众点评必吃榜2024"
+      ],
+      "lat": 26.8902,
+      "lng": 112.567,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://www.hunantoday.cn/news/xhn/202607/33201255.html",
+        "https://www.hengyang.gov.cn/xxgk/dtxx/hydt/20240529/i3382145.html",
+        "https://m.hy.bendibao.com/tour/20690.shtm",
+        "https://www.hnmsw.com/show_article_169337.html",
+        "https://baijiahao.baidu.com/s?id=1809416035637551414&wfr=spider&for=pc",
+        "https://you.ctrip.com/food/hengyang864/16695423-dianping.html"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY018",
+      "name": "生汆记",
+      "address": "雁峰区环城南路（2026必吃榜分店名「环城南路店」；无门牌）",
+      "district": "雁峰区",
+      "avg_price": null,
+      "price_basis": "未获取",
+      "flavor": "鲜肉现烫、汤底清爽鲜甜",
+      "taste_tags": [
+        "鲜",
+        "清淡",
+        "本味",
+        "甜"
+      ],
+      "background": "生汆讲究快，沸水一烫使肉末与鸡蛋保留鲜嫩；生汆粉与鱼粉、杀猪粉并称衡阳「粉三绝」，清淡口优先选生汆粉、鸡汤粉",
+      "category": "米粉",
+      "specialty": "生汆鲜粉",
+      "honors": [
+        "大众点评必吃榜2026"
+      ],
+      "lat": 26.876,
+      "lng": 112.5984,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://www.hunantoday.cn/news/xhn/202607/33201255.html",
+        "https://m.hy.bendibao.com/tour/20690.shtm",
+        "https://m.dianping.com/an/ranklist/musteat2023/page/index?notitlebar=1&ranktype=3&cityid=194"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY024",
+      "name": "胡氏水粉",
+      "address": "衡阳县渣江镇（早餐店，仅一个门面、9张四人长条方桌；无门牌）",
+      "district": "衡阳县",
+      "avg_price": null,
+      "price_basis": "未获取",
+      "flavor": "现制现卖，细长绵滑又不失筋道，微酸本味，原生态不添加",
+      "taste_tags": [
+        "本味",
+        "酸",
+        "鲜"
+      ],
+      "background": "百年老店、渣江水粉最正宗传承之一，也是渣江镇硕果仅存的一家；核心工艺为米浆发酵（依季节发酵一天至一星期），全流程多达18道且一半在现制现卖中完成，原料必须是储存到当年七八月份后的早稻粳米；清末《衡阳县志》载「渣江米粉色鲜而味美，食之者众多，为西乡一绝」，传承人为衡阳市非遗渣江水粉制作技艺县级代表性传承人；成品只能保存两三个小时，运输保存不易",
+      "category": "米粉",
+      "specialty": "渣江水粉",
+      "honors": [],
+      "lat": 26.9596,
+      "lng": 112.4684,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://www.hyqss.cn/2022/august/05E31582.html"
+      ],
+      "confidence": "中",
+      "desensitized": true
+    },
+    {
+      "id": "HY027",
+      "name": "仁和饭庄",
+      "address": "南岳区南岳大庙店（南岳商圈；无门牌）",
+      "district": "南岳区",
+      "avg_price": 63.0,
+      "price_basis": "人均，src_21「¥63/人」；其余来源未提供价格",
+      "flavor": "衡东脆肚香辣脆爽、南岳豆腐煲嫩滑入味，三十年老店家常本味",
+      "taste_tags": [
+        "香辣",
+        "脆",
+        "鲜"
+      ],
+      "background": "湘菜经典，始于1983年，三十年的家常菜馆；南岳衡山为五岳之一、佛道并存，南岳素食由斋席发展演变、特色素食始于东晋，衡阳有「中国素食之乡」金字招牌",
+      "category": "土菜",
+      "specialty": "衡东脆肚、南岳豆腐煲",
+      "honors": [
+        "米其林指南入选2027",
+        "大众点评必吃榜2026"
+      ],
+      "lat": 27.2408,
+      "lng": 112.7296,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://www.hengyang.gov.cn/swlsj/xxgk/gzdt/dt/20261125/i3995163.html",
+        "https://m.dianping.com/an/ranklist/musteat2023/page/index?notitlebar=1&ranktype=3&cityid=194"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY029",
+      "name": "丽君饭店(庙西街)",
+      "address": "南岳区庙西街（必比登标注）；2026必吃榜分店名为「游客服务中心店」",
+      "district": "南岳区",
+      "avg_price": null,
+      "price_basis": "未获取",
+      "flavor": "",
+      "taste_tags": [],
+      "background": "南岳大庙位于衡山山脚，为中国南方最大古建筑群之一、儒释道三教共存典范，被誉为「江南第一庙」；春节前后南岳庙会举办传灯供灯、火灯巡游、舞龙灯等节俗，祝融小镇设有庙会小吃城",
+      "category": "土菜",
+      "specialty": "",
+      "honors": [
+        "必比登2027",
+        "大众点评必吃榜2026"
+      ],
+      "lat": 27.2388,
+      "lng": 112.7304,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://www.hengyang.gov.cn/swlsj/xxgk/gzdt/dt/20261125/i3995163.html",
+        "https://m.dianping.com/an/ranklist/musteat2023/page/index?notitlebar=1&ranktype=3&cityid=194"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY034",
+      "name": "伟哥土菜馆",
+      "address": "雁峰区市府路店（中山南路一带，距市中心4.1km；无门牌）",
+      "district": "雁峰区",
+      "avg_price": 62.0,
+      "price_basis": "人均，src_14「人均消费：62元」与 src_21「¥62/人」两来源一致，无冲突",
+      "flavor": "酒糟凤爪甜辣可口、酒糟香气扑鼻，酸萝卜炒鸡香辣开胃",
+      "taste_tags": [
+        "甜",
+        "辣",
+        "香辣",
+        "酸"
+      ],
+      "background": "衡阳地处盆地凹形中心，春冬湿冷、夏秋炎热，形成无辣不欢的饮食习惯；衡阳菜精髓更在「入味」，独特「小炒熬」讲究香入髓、味入骨",
+      "category": "土菜",
+      "specialty": "酒糟凤爪、酸萝卜炒鸡",
+      "honors": [
+        "必比登2027",
+        "大众点评必吃榜2024",
+        "大众点评必吃榜2026"
+      ],
+      "lat": 26.8768,
+      "lng": 112.596,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://www.hengyang.gov.cn/swlsj/xxgk/gzdt/dt/20261125/i3995163.html",
+        "https://www.hengyang.gov.cn/xxgk/dtxx/hydt/20240529/i3382145.html",
+        "https://baijiahao.baidu.com/s?id=1809416035637551414&wfr=spider&for=pc",
+        "https://m.dianping.com/an/ranklist/musteat2023/page/index?notitlebar=1&ranktype=3&cityid=194"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY037",
+      "name": "小丹家口味菜",
+      "address": "蒸湘区华兴街道长丰大道8号紫御华府",
+      "district": "蒸湘区",
+      "avg_price": 99.0,
+      "price_basis": "人均，取 src_21 大众点评必吃榜公开榜单页「¥99/人」；同一快照另有腾讯地图POI「人均消费102」、点评精选「¥98/人」、榜单页片段「¥97/人」、推广片段「80-90左右」，详见 price_conflicts",
+      "flavor": "蒜蓉味超浓郁、罗氏虾鲜嫩爽滑，小龙虾香辣",
+      "taste_tags": [
+        "鲜",
+        "香辣",
+        "辣"
+      ],
+      "background": "衡阳夜宵有小龙虾、水煮鸡、清水唆螺等名吃；市府路、雁鸣溪夜市等为本地小炒与夜宵街区",
+      "category": "夜宵",
+      "specialty": "蒜蓉罗氏虾、油焖小龙虾",
+      "honors": [
+        "大众点评必吃榜2024",
+        "大众点评必吃榜2026"
+      ],
+      "lat": 26.8894,
+      "lng": 112.5642,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://www.hengyang.gov.cn/xxgk/dtxx/hydt/20240529/i3382145.html",
+        "https://m.dianping.com/an/ranklist/musteat2023/page/index?notitlebar=1&ranktype=3&cityid=194"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY038",
+      "name": "绿草地·湘菜",
+      "address": "蒸湘区衡成天虹店（2026必吃榜分店名；无门牌）",
+      "district": "蒸湘区",
+      "avg_price": null,
+      "price_basis": "未获取",
+      "flavor": "柠檬酸菜鱼酸辣开胃，米粉现煮口感劲道，鱼汤小火慢熬鲜辣醇厚",
+      "taste_tags": [
+        "酸",
+        "辣",
+        "鲜",
+        "浓汤"
+      ],
+      "background": "首创「透明厨房」/「明厨现炒」引来全国同行竞相效仿，是衡阳菜创新基因与连锁扩张代表；衡阳菜融合川菜麻辣、粤菜鲜嫩等优点不断推陈出新",
+      "category": "土菜",
+      "specialty": "柠檬酸菜鱼",
+      "honors": [
+        "大众点评必吃榜2024",
+        "大众点评必吃榜2026"
+      ],
+      "lat": 26.8898,
+      "lng": 112.5646,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://www.hengyang.gov.cn/xxgk/dtxx/hydt/20240529/i3382145.html",
+        "https://www.hyqss.cn/2022/august/0E30B8AD.html",
+        "https://weixin.hengyang.gov.cn/zxxx/20240923/i3460277.html",
+        "https://m.dianping.com/an/ranklist/musteat2023/page/index?notitlebar=1&ranktype=3&cityid=194"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY039",
+      "name": "衡地道·三菜一汤",
+      "address": "蒸湘区长丰大道锦绣湘城旁（长丰店，华新开发区）",
+      "district": "蒸湘区",
+      "avg_price": 60.0,
+      "price_basis": "人均，取发布时间更新的 src_21 2026必吃榜榜单「¥60/人」；src_14（2024-09-06）为「人均消费：61元」，详见 price_conflicts",
+      "flavor": "招牌汤品鲜美温润，菜品现点现炒锅气四溢，衡阳家常本味",
+      "taste_tags": [
+        "鲜",
+        "锅气",
+        "本味"
+      ],
+      "background": "隐藏在居民楼下的衡阳家常菜馆；「三菜一汤儿时香，肉鱼豆腐蛋开汤」；衡东脆肚讲究现点现炒与「脆」字",
+      "category": "土菜",
+      "specialty": "生烧排骨、衡东脆、蒸鱼头",
+      "honors": [
+        "大众点评必吃榜2024",
+        "大众点评必吃榜2026"
+      ],
+      "lat": 26.8902,
+      "lng": 112.565,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://www.hengyang.gov.cn/xxgk/dtxx/hydt/20240529/i3382145.html",
+        "https://baijiahao.baidu.com/s?id=1809416035637551414&wfr=spider&for=pc",
+        "https://m.dianping.com/an/ranklist/musteat2023/page/index?notitlebar=1&ranktype=3&cityid=194"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY041",
+      "name": "福缘素斋堂",
+      "address": "南岳区（南岳斋席传统技艺项目保护单位；无街道门牌）",
+      "district": "南岳区",
+      "avg_price": null,
+      "price_basis": "未获取",
+      "flavor": "清香鲜嫩，以素仿荤达到以假乱真，清淡本味",
+      "taste_tags": [
+        "清淡",
+        "本味",
+        "鲜"
+      ],
+      "background": "南岳斋席传统技艺（非遗）：南岳佛道并存、主张不杀生以素食，斋席用植物油及茄类、豆类、面粉、莲藕、萝卜、瓜菜经煮蒸炒炸仿制成鸡鱼肉蛋；菜品有数字系列（一品香、二度梅、三鲜汤、四季青、五灯会、六子连、七层楼、八大碗、九如意、十样景）与佛理系列（皆大欢喜、顽石点头、磨砖成镜、麻姑庆寿）等60多个菜谱；每逢初一、十五或赶八月当地居民多食素斋拜山神；项目保护单位为南岳区福缘素斋堂",
+      "category": "素食",
+      "specialty": "南岳斋席、福缘上上签、寿比南山",
+      "honors": [],
+      "lat": 27.2408,
+      "lng": 112.7308,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://hn.people.com.cn/n2/2025/1202/c356888-41429968.html",
+        "https://epaper.hyqss.cn/hywb/html/2021-12/10/content_19747_5424706.htm"
+      ],
+      "confidence": "高",
+      "desensitized": true
+    },
+    {
+      "id": "HY043",
+      "name": "南岳大灶头",
+      "address": "南岳区（原文未给出街道门牌）",
+      "district": "南岳区",
+      "avg_price": null,
+      "price_basis": "未获取",
+      "flavor": "山珍焖驴筋鲜香浓郁、驴筋筋道",
+      "taste_tags": [
+        "鲜",
+        "浓汤"
+      ],
+      "background": "雁鹅菌又名寒菌，生长在高山气温较低地带的马尾松林中，是典型「山珍」；南岳餐饮店所用鸡绝大部分为山林散养走地鸡、三黄鸡；南岳大庙周边冬至有腌制风干鸡鸭鱼肉以备过年的节俗",
+      "category": "土菜",
+      "specialty": "山珍焖驴筋",
+      "honors": [
+        "2021湘菜大师名师晋级赛特金奖"
+      ],
+      "lat": 27.2388,
+      "lng": 112.7316,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://epaper.hyqss.cn/hywb/html/2021-12/10/content_19747_5424706.htm"
+      ],
+      "confidence": "中",
+      "desensitized": true
+    },
+    {
+      "id": "HY052",
+      "name": "定师傅烧烤(金钟购物公园店)",
+      "address": "雁峰区金钟购物公园店（2026必吃榜分店名；无门牌）",
+      "district": "雁峰区",
+      "avg_price": 58.0,
+      "price_basis": "人均，src_21「¥58/人」；其余来源未提供价格",
+      "flavor": "烧烤外焦里嫩、酱香浓郁，现穿现烤香气四溢",
+      "taste_tags": [
+        "香辣",
+        "锅气",
+        "脆"
+      ],
+      "background": "金钟大雁城——弘阳广场商圈为衡阳小炒美食街区之一；衡山豆腐煲为南岳衡山一带特色菜",
+      "category": "夜宵",
+      "specialty": "衡山豆腐煲、烧烤",
+      "honors": [
+        "大众点评必吃榜2026"
+      ],
+      "lat": 26.8756,
+      "lng": 112.5988,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://m.dianping.com/an/ranklist/musteat2023/page/index?notitlebar=1&ranktype=3&cityid=194"
+      ],
+      "confidence": "低",
+      "desensitized": true
+    },
+    {
+      "id": "HY053",
+      "name": "缘老湘食(先锋路店)",
+      "address": "雁峰区云台观1号（先锋路店，中山南路）",
+      "district": "雁峰区",
+      "avg_price": 56.0,
+      "price_basis": "人均，取 src_21 大众点评必吃榜公开榜单页「¥56/人」；同快照榜单页片段为「¥59/人」，详见 price_conflicts",
+      "flavor": "香辣猪尾弹嫩脆爽、蒜香入味，二十年街坊老店",
+      "taste_tags": [
+        "香辣",
+        "脆"
+      ],
+      "background": "中山南路一带的街坊老店；衡阳菜以「鲜香辣」为主要特点，精髓在「入味」",
+      "category": "土菜",
+      "specialty": "香辣猪尾",
+      "honors": [
+        "大众点评必吃榜2026"
+      ],
+      "lat": 26.876,
+      "lng": 112.5992,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://m.dianping.com/an/ranklist/musteat2023/page/index?notitlebar=1&ranktype=3&cityid=194"
+      ],
+      "confidence": "低",
+      "desensitized": true
+    },
+    {
+      "id": "HY054",
+      "name": "小丹家龙虾馆",
+      "address": "蒸湘区长丰大道8号东方明珠4号楼",
+      "district": "蒸湘区",
+      "avg_price": 98.0,
+      "price_basis": "人均，src_21 点评吃喝玩乐精选「¥98/人」；同片段另有推广性表述「人均80-90左右」已作为营销套话剔除",
+      "flavor": "油焖小龙虾个头大肉质鲜嫩饱满，蒜蓉罗氏虾现称现做，芥末花螺新鲜有嚼劲",
+      "taste_tags": [
+        "鲜",
+        "香辣",
+        "辣"
+      ],
+      "background": "小龙虾是衡阳夜宵名吃之一；与「小丹家口味菜」地址不同，按连锁分店口径分别保留",
+      "category": "夜宵",
+      "specialty": "油焖小龙虾、蒜蓉罗氏虾、芥末花螺",
+      "honors": [],
+      "lat": 26.8906,
+      "lng": 112.5666,
+      "geo_precision": "行政区中心近似(GCJ-02)",
+      "source_urls": [
+        "https://m.dianping.com/an/ranklist/musteat2023/page/index?notitlebar=1&ranktype=3&cityid=194"
+      ],
+      "confidence": "低",
+      "desensitized": true
+    }
+  ],
+  "specialties": [
+    {
+      "name": "玉麟香腰（土头碗/头碗/宝塔香腰/宫保香腰）",
+      "type": "名菜",
+      "background": "相传由晚清中兴名臣、湘军水师创始人、兵部尚书彭玉麟创制或授意家厨改良；「宝塔香腰」最早见于唐代，为草书大家怀素钟爱的菜，因形似舍利塔有「怀素佛塔」之名；乾隆五十二年（1787年）衡山知县徐锦建崇文塔纪念怀素，当地人改良去荤腥、添枣蔬做成头碗素菜供给僧侣香客。以草鱼丸、红薯丸、黄雀肉、腰花、蛋片、红枣、虎皮蛋等叠成七层或九层玲珑宝塔状，寓意步步登高、富贵吉祥，一层一物、一物一味；民间「土头碗」为其简装版（九层由下至上为花生米、红枣、虎皮蛋、锅烧丸、黄雀肉、鱼丸、蛋片、猪肝、盖码料）。是衡阳乡下酒宴头道菜与红白喜事定型头碗，另有「玉麟相邀」之称",
+      "source_urls": [
+        "https://www.hyqss.cn/2022/august/0E30B8AD.html",
+        "https://weixin.hengyang.gov.cn/zxxx/20240923/i3460277.html",
+        "https://epaper.hyqss.cn/html/2024-12/01/content_62448_1581664.htm",
+        "https://epaper.hyqss.cn/hywb/html/2021-03/03/content_19755_4091102.htm",
+        "https://www.hyqss.cn/2018/april/85E8F98B.html",
+        "https://m.hy.bendibao.com/tour/20690.shtm",
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "渣江米粉",
+      "type": "特产",
+      "background": "衡阳县标志性美食，选用本地「三粒寸」籼稻，经浸泡、磨浆、蒸制、晾晒等十八道工序，口感细腻爽滑，2022年列入「湖南老字号」名录。母记渣江米粉坚守十八道古法：选米、浸米、淘洗、磨浆、压浆、发酵、搓团、蒸团、凉团、打粉、上筒、榨粉、煮粉、出粉、漂粉、抓粉、洗粉、烫粉；只用优质早稻米、不掺杂米与添加剂，煮出米粉自带天然微酸。清末《衡阳县志》载「渣江米粉色鲜而味美，食之者众多，为西乡一绝」，历史至少可追溯至清朝后期",
+      "source_urls": [
+        "http://www.e0734.com/c/2026/12/03/31-696943.html",
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html",
+        "https://www.hyqss.cn/2022/august/05E31582.html",
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "渣江水粉制作技艺",
+      "type": "非遗",
+      "background": "衡阳市非遗渣江水粉制作技艺（有县级代表性传承人）。水粉是渣江米粉的灵魂，严格分干粉与水粉；核心工艺为米浆发酵，依季节发酵一天至一星期不等，是一般米粉制作没有的环节；18道工艺流程中一半在现制现卖中完成，成品只能保存两三个小时，运输保存不易。胡氏水粉为百年老店、镇上硕果仅存一家，民国时期渣江镇水粉店多达16家。2021年11月湖南渣江米粉产业有限公司成立，建成现代化生产线，年产量可达1300余万斤，但目前仅有半干粉与干粉",
+      "source_urls": [
+        "https://www.hyqss.cn/2022/august/05E31582.html"
+      ]
+    },
+    {
+      "name": "南岳斋席传统技艺",
+      "type": "非遗",
+      "background": "南岳佛道并存、和谐共生，历来称为祈福圣地，佛道主张六道轮回不杀生以素食，素斋由此传入南岳。「斋」源于魏晋南北朝佛家修持行为，后与「素」趋同并发展成斋席。斋席以植物油及茄类、豆类、面粉、莲藕、萝卜、瓜菜为原料，经煮、蒸、炒、炸仿制成鸡鱼肉蛋，办成与荤食同名的宴席，达到以假乱真；融合宫素的精细、民素的天然、佛道素菜的纯正，讲究色香味形神皿质养声境和谐统一。菜谱有数字系列（一品香、二度梅、三鲜汤、四季青、五灯会、六子连、七层楼、八大碗、九如意、十样景）、佛理系列（皆大欢喜、顽石点头、磨砖成镜、麻姑庆寿）及罗汉求佛、晨钟长鸣、天女散花等60余个。主要流传于南岳区前山寺庙宫观和城区古镇，项目保护单位为南岳区福缘素斋堂",
+      "source_urls": [
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html",
+        "https://hn.people.com.cn/n2/2025/1202/c356888-41429968.html",
+        "https://epaper.hyqss.cn/hywb/html/2021-12/10/content_19747_5424706.htm"
+      ]
+    },
+    {
+      "name": "西渡湖之酒（酃酒/湖之酒）",
+      "type": "特产",
+      "background": "古称酃酒，制作技艺最早可追溯到西汉。酃酒即酃湖之酒，因酿酒之水取自酃县（衡阳在西汉至东晋时期称酃县）湘江东岸耒水西岸的酃湖而得名，北魏时成为宫廷贡酒，并被历代帝王用作祭祀祖先的祭酒；呈奶黄色或琥珀色，甘甜醇厚、气味芬香馥郁，有「琼浆玉液」之誉，以「三香」惊艳舌尖。为「雁城四宝」之一（黄龙玉液）、国家地理标志保护产品，也是衡阳菜「三件宝」中可去腥增鲜的地方名酒；杨福桥鱼粉雄鱼头粉即以姜片加湖之酒焖煮",
+      "source_urls": [
+        "http://www.e0734.com/c/2026/12/03/31-696943.html",
+        "https://weixin.hengyang.gov.cn/zxxx/20240923/i3460277.html",
+        "https://www.hyqss.cn/2018/april/85E8F98B.html",
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html",
+        "https://www.hengyang.gov.cn/amr/ztzl/yhyshj/zscqbhgz/20260402/i3882275.html",
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "衡东土菜与三樟黄贡椒",
+      "type": "名菜",
+      "background": "衡阳以「衡阳小炒」闻名、以「衡东土菜」为代表，围绕衡东土头碗、茶油炒土鸡、新塘拆骨肉、石湾脆肚、杨桥麸子肉、棋子肉等15道标准菜形成体系，以「鲜、香、辣」出名，并有全国唯一的「中国土菜名县」金字招牌。三樟黄贡椒为地理标志农产品与保护产品，颜色橙黄、外观有骨节感、皮薄肉厚、辣度适中带甜而不伤胃，与清代状元彭浚有关；衡东黄贡椒脆肚讲究「脆」字，须用本地土猪肚尖、横刀切或打花刀、腌制入味，七成油温快炒十余秒出锅，是衡东脆肚（石湾、白莲、大桥、三樟一带名菜）的精髓",
+      "source_urls": [
+        "https://www.hyqss.cn/2022/august/0E30B8AD.html",
+        "https://weixin.hengyang.gov.cn/zxxx/20240923/i3460277.html",
+        "https://epaper.hyqss.cn/html/2024-12/01/content_62448_1581664.htm",
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html",
+        "https://www.hengyang.gov.cn/amr/ztzl/yhyshj/zscqbhgz/20260402/i3882275.html",
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "祁东黄花菜",
+      "type": "特产",
+      "background": "祁东县种植黄花菜已有500多年历史，是全国最大的黄花菜种植基地，全国70%以上由祁东供应，已形成完整的「产、供、销」产业链，2016年起打造黄花菜节。为国家地理标志证明商标与保护产品，并获批创建省级地理标志保护示范区；衍生黄花菜全宴、萱草圆蹄（黄花菜猪肘）、椒盐黄花菜等名菜，衡阳亦有「中国黄花菜之乡」金字招牌",
+      "source_urls": [
+        "https://www.hyqss.cn/2022/august/0E30B8AD.html",
+        "https://www.hyqss.cn/2018/april/85E8F98B.html",
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html",
+        "https://www.hengyang.gov.cn/amr/ztzl/yhyshj/zscqbhgz/20260402/i3882275.html"
+      ]
+    },
+    {
+      "name": "渣江假羊肉",
+      "type": "名菜",
+      "background": "衡阳县渣江镇流传的特色菜、衡阳传统名菜之一：以猪头肉（或猪肉）、红薯淀粉/长乐荷折皮为主要食材，佐以衡阳特有的山胡椒油，鲜辣直冲、荷折皮爽滑可口，以普通食材做出鲜美羊肉味。相传彭玉麟率湘军作战时命伙房以猪头辣椒炖汤为将士驱寒，解甲回乡将士把汤传承下来；亦有北宋末年皇后南逃至衡阳县将军村避难、厨师以猪头肉与荷折片熬制热汤发汗祛寒之说",
+      "source_urls": [
+        "https://www.hyqss.cn/2022/august/0E30B8AD.html",
+        "https://weixin.hengyang.gov.cn/zxxx/20240923/i3460277.html",
+        "https://epaper.hyqss.cn/html/2024-12/01/content_62448_1581664.htm",
+        "https://www.hyqss.cn/2018/april/85E8F98B.html",
+        "https://m.hy.bendibao.com/tour/20690.shtm",
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html",
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "衡阳鱼粉",
+      "type": "名菜",
+      "background": "曾上CCTV《中国早餐》，是衡阳早餐代表与「粉三绝」之一；讲究一个「鲜」字，活鱼现杀、小锅份煮，黄沙古、河老虎、草鱼、荷花鱼等皆可入料，鱼比粉多、分量比脸大，既有底汤浓鲜又有鱼肉香辣。华新胖子鱼粉以猪头肉、鸡爪、雄鱼等大火沸煮1小时、中火焖熬4小时、小火慢煨3小时共八小时熬制奶白浓汤；鱼汤秘诀在热锅冷油将鱼块煎至两面金黄后加开水、姜片蒜蓉，大火烧开转小火慢炖使汤变白，再淋于烫好的米粉上",
+      "source_urls": [
+        "http://www.e0734.com/c/2026/12/03/31-696943.html",
+        "https://www.hunantoday.cn/news/xhn/202607/33201255.html",
+        "https://thepaper.cn/newsDetail_forward_28881254",
+        "https://weixin.hengyang.gov.cn/zxxx/20240923/i3460277.html",
+        "https://epaper.hyqss.cn/html/2024-12/01/content_62448_1581664.htm",
+        "https://www.hyqss.cn/2018/april/85E8F98B.html",
+        "https://m.hy.bendibao.com/tour/20690.shtm",
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html"
+      ]
+    },
+    {
+      "name": "夫子肉/夫子辣椒",
+      "type": "名菜",
+      "background": "得名于天地大儒王船山（王夫之）：相传学生为报答培育之恩，过年时以自家猪肉相赠，经先生指点成为民间美食，故名夫之肉；用上好的五花肉切片、糯米粉逐面包裹，高温油炸后外层金黄、因浸透猪油而晶莹剔透，口感酥脆饱满、外焦里嫩，形似摊开的书卷。夫子辣椒起源于王船山晚年隐居湘西时，以糯米炒香、瓦片碾碎，加山中椿叶调味酿入辣椒、坛中密封收藏，食时油煎至金黄，外焦内糯、芳香可口。王船山故居湘西草堂位于衡阳县曲兰镇湘西村，是湖湘文化的精神源头",
+      "source_urls": [
+        "https://www.hyqss.cn/2022/august/0E30B8AD.html",
+        "https://weixin.hengyang.gov.cn/zxxx/20240923/i3460277.html",
+        "https://www.hyqss.cn/2018/april/85E8F98B.html",
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html",
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "蔡伦竹海与古法造纸",
+      "type": "非遗",
+      "background": "衡阳是造纸术发明者蔡伦的诞生地，也是农耕文化重要发源地——炎帝（神农）在此创耒、大禹在此治水、嫘祖在此制衣、蔡伦在此造纸；「神农衡州创耒，农耕勃兴；祝融寿岳播火，始得炊烟」被视为衡阳成为中国湘菜饮食文化重要源头之一的文化依据。耒阳蔡伦竹海有16万亩连片竹海，可体验古法造纸，衡阳非遗中有「千年不辍的古法造纸」。衡阳为湖湘文化重要发源地：石鼓书院始建于宋朝、至今1200余年，是中国宋代四大书院之一；回雁峰为衡阳八景之一、素有「衡阳第一峰」之誉，「雁阵惊寒，声断衡阳之浦」；船山书院位于湘江江心东洲岛；衡阳亦是王船山学说发源地与衡阳保卫战发生地",
+      "source_urls": [
+        "https://thepaper.cn/newsDetail_forward_28881254",
+        "https://epaper.hyqss.cn/html/2024-12/01/content_62448_1581664.htm",
+        "https://m.hy.bendibao.com/tour/20690.shtm",
+        "https://hn.people.com.cn/n2/2025/1202/c356888-41429968.html"
+      ]
+    },
+    {
+      "name": "台源乌莲与全莲宴",
+      "type": "特产",
+      "background": "台源乌莲是衡阳十大特产之一，因莲子表面呈灰棕色或灰黑色而得名，生长于衡阳县台源、杉桥等地，颗粒饱满、色泽乌黑、品质优良，2019年被评为国家地理标志产品；衡阳县台源镇万亩荷田畔有以荷叶、荷花、莲藕、鲜莲、干莲等荷莲元素制作的全莲宴",
+      "source_urls": [
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html",
+        "https://www.hengyang.gov.cn/amr/ztzl/yhyshj/zscqbhgz/20260402/i3882275.html",
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "寺门前土猪",
+      "type": "特产",
+      "background": "国家地理标志农产品，源于宋代、养殖历史超千年，属「华中两头乌猪」品系，特征为「两头黑、中间白」；肌间脂肪在烹调时能产生特殊香味，鲜香可口。衡阳湘黄鸡、耒阳大和草鱼、寺门前猪、祁东黄花菜等获国家农产品地理认证标志，为衡阳菜创作提供优质食材支撑",
+      "source_urls": [
+        "https://weixin.hengyang.gov.cn/zxxx/20240923/i3460277.html",
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html",
+        "https://www.hengyang.gov.cn/amr/ztzl/yhyshj/zscqbhgz/20260402/i3882275.html",
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "长乐薯粉条（井头薯粉）",
+      "type": "特产",
+      "background": "又称红薯粉丝、粉皮，衡阳县长乐地区（含井头镇、关市镇）以本地红薯基地种植的红薯为原料，经研磨制粉、蒸煮拉皮、霜冻照晒等手工工艺精制而成，柔软劲道耐煮，是在外游子的味蕾乡愁；「井头薯粉」为衡阳地理标志证明商标之一，耒阳红薯粉皮亦为地理标志证明商标与保护产品",
+      "source_urls": [
+        "https://www.hengyang.gov.cn/amr/ztzl/yhyshj/zscqbhgz/20260402/i3882275.html",
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "洪市芝麻糖",
+      "type": "非遗",
+      "background": "衡阳县洪市镇的传统非遗甜品，距今已有五百年历史，2022年入选衡阳市级非物质文化遗产；以优质早稻米、谷芽和脱皮白芝麻为原料，经24道传统手工工序精制而成，成品呈薄片状、外裹芝麻，口感酥脆香甜并带天然谷物香，因含碱水与石膏粉调节质地，兼具「酥而不硬、甜而不腻」特点",
+      "source_urls": [
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "石鼓酥薄月饼（酥薄月）",
+      "type": "特产",
+      "background": "衡阳独有的中秋月饼，甜度恰到好处、松酥可口，湖南其他地方买不到；「石鼓薄酥月饼」列入衡阳十大名小吃，石鼓区特色食品清单中有衡阳酥薄月饼",
+      "source_urls": [
+        "https://www.hyqss.cn/2018/april/85E8F98B.html",
+        "https://m.hy.bendibao.com/tour/20690.shtm",
+        "https://www.hengyang.gov.cn/hyly/hygk/shfz/20261029/i3979786.html"
+      ]
+    },
+    {
+      "name": "雁城四宝",
+      "type": "特产",
+      "background": "南岳云雾茶、西渡湖之酒（黄龙玉液）、衡南鸽来香、南岳雁鹅菌组成闻名全国的雁城四宝，是往来衡阳走亲访友必备佳品，也是雁城文化的象征。南岳云雾茶为国家地理标志证明商标；雁鹅菌又名寒菌，生长在高山气温较低地带的马尾松林中，炖汤炒菜味道特别鲜美，是典型「山珍」",
+      "source_urls": [
+        "https://www.hyqss.cn/2018/april/85E8F98B.html",
+        "https://www.hengyang.gov.cn/amr/ztzl/yhyshj/zscqbhgz/20260402/i3882275.html",
+        "https://epaper.hyqss.cn/hywb/html/2021-12/10/content_19747_5424706.htm"
+      ]
+    },
+    {
+      "name": "茶油、黄贡椒、米酒（衡阳菜三件宝）",
+      "type": "特产",
+      "background": "衡阳菜「三件宝」为茶油、黄贡椒、米酒。衡阳茶油种植面积、品质与产量均居全国前列，是中国茶油核心产区，烟点高达230℃，为小炒手法提供舞台、高温快炒下能锁住食材鲜美；常宁茶油为国家地理标志保护产品。西渡湖之酒、衡东米酒、耒阳张飞酒等地方特产被巧妙运用于烹饪，湖之酒香甜可口可去腥增鲜。衡阳地处盆地凹形中心、春冬湿冷夏秋炎热，形成无辣不欢（驱寒发汗）的饮食习惯；衡阳菜精髓更在「入味」，独特烹调法「小炒熬」将炒、焖、炖、煨集中到「熬」字，讲究香入髓、味入骨",
+      "source_urls": [
+        "https://www.hyqss.cn/2022/august/0E30B8AD.html",
+        "https://weixin.hengyang.gov.cn/zxxx/20240923/i3460277.html",
+        "https://www.hengyang.gov.cn/amr/ztzl/yhyshj/zscqbhgz/20260402/i3882275.html",
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "渣江「赶八」与吃头碗礼俗",
+      "type": "非遗",
+      "background": "每年农历二月初八，附近乃至很远的人们集中到渣江镇赶集，俗称「赶八」，曾引来央视专题报道、被誉为「中国农村的农博会」；土头碗、渣江米粉、假羊肉、海蛋汤等特色美食均出自渣江。衡阳乡下酒宴以头碗为头道菜，连头碗共大小十碗菜，「吃头碗」即吃酒席；开席前上雾汤（薯粉为基料、高汤汆蛋片鸡杂肉片），上菜顺序与寓意承袭旧俗（海蛋、焖酥鱼、扣肉、碗鱼、和菜、时蔬等），碗鱼在喜宴只作「看盘」不能动筷；食客以干荷叶打包「收菜」，俗称「吃一餐，管三天」。南岳每逢初一、十五或赶八月，当地居民多数会吃素斋、拜山神以求富足安康",
+      "source_urls": [
+        "https://epaper.hyqss.cn/hywb/html/2021-03/03/content_19755_4091102.htm",
+        "https://www.hyqss.cn/2018/april/85E8F98B.html",
+        "https://hn.people.com.cn/n2/2025/1202/c356888-41429968.html",
+        "http://www.e0734.com/c/2025/04/22/35-596932.html"
+      ]
+    },
+    {
+      "name": "衡阳传统名菜与「3金6银」",
+      "type": "名菜",
+      "background": "2021年「味道湖南」名菜评选中衡阳力夺「3金6银」：金牌菜为土头碗、石湾脆肚、新塘削骨肉；银牌菜为萱草圆蹄（黄花菜猪肘）、杨桥敷子肉、藟口煮鱼、台源乌莲排骨、耒阳粉皮、椒盐黄花。衡阳传统名菜22道含玉麟相邀（土头碗）、西乡海蛋、剥皮豆腐、香芋扣肉、渣江假羊肉、古法煨肉、常宁雾汤、九观桥血鸭、衡东黄贡椒脆肚、衡山香干、耒阳粉皮、夫子辣椒、祁东鱼冻子等。早餐有鱼粉、杀猪粉、生汆粉「粉三绝」，正餐以衡阳小炒、衡东土菜及南岳素菜三大流派为代表，夜宵有小龙虾、水煮鸡、清水唆螺",
+      "source_urls": [
+        "https://www.hyqss.cn/2022/august/0E30B8AD.html",
+        "https://weixin.hengyang.gov.cn/zxxx/20240923/i3460277.html"
+      ]
+    }
+  ]
+}

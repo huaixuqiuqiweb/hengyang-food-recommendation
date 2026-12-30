@@ -1,0 +1,34 @@
+{
+  "_说明": "评分规则输入位：由用户提供，可整份替换；命令行用 --rules 指向自定义文件。权重之和自动归一化。【加分项】liked_keywords 每条 +0.12 规则分；flavor_weights 的咸香/香辣/麻辣/卤香按 0.10×权重加分（适中 0.8、锅气 0.6 次之）；honors +0.20，preferred_districts / preferred_categories 各 +0.10。【减分项】disliked_keywords 每条 -0.20 规则分，覆盖鱼类（鱼/鱼粉/鱼汤/鱼肉/活鱼/鲜鱼/鱼头）、甜食与明显甜味（甜/甜食/甜点/甜味/糖）、过重过浓厚重（浓汤/厚重/过浓/油腻）、连锁/高端宴请/游客店；flavor_weights 中浓汤/厚重/甜置 0 不加分。【鱼类菜品与甜食的低分或不推荐处理】鱼类无专属标签，靠逐条扣分压低规则分，并在 taste_text 中声明供本地大模型重排给低分（低分处理）；甜食除扣分外由 hard_filters.exclude_tags 的「甜」标签硬过滤剔除，不进入 qualified 与 recommended（不推荐处理）；「鱼类菜品」「甜食」「明显甜味」同步列入 exclude_tags 作声明。weights / thresholds / topk / rerank_pool / embed / llm 设置不变。",
+  "rule_name": "用户口味细则：咸香香辣麻辣卤香加分 / 鱼类与甜食减分及不推荐",
+  "weights": {
+    "taste_sim": 0.40,
+    "value_score": 0.25,
+    "rule_score": 0.15,
+    "llm_score": 0.20
+  },
+  "llm_weight_if_unavailable": 0.0,
+  "hard_filters": {
+    "max_avg_price": 60,
+    "exclude_tags": ["高端宴请", "甜", "鱼类菜品", "甜食", "明显甜味"],
+    "districts_allowlist": []
+  },
+  "thresholds": {
+    "min_taste_sim": 0.10,
+    "min_value_score": 0.30,
+    "high_value_label": 0.55,
+    "high_taste_label": 0.35
+  },
+  "topk": 12,
+  "rerank_pool": 20,
+  "embed": {
+    "method": "tfidf_svd",
+    "dim": 64,
+    "seed": 42
+  },
+  "llm": {
+    "enabled": true,
+    "model": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434"
+  }
+}

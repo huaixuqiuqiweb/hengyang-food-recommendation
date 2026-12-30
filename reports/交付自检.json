@@ -1,0 +1,243 @@
+{
+  "time": "2026-12-30 10:22:41",
+  "passed": 47,
+  "total": 47,
+  "blockers": [],
+  "checks": [
+    {
+      "check": "来源清单存在且 22 项",
+      "pass": true,
+      "detail": "22 项"
+    },
+    {
+      "check": "来源清单含合规标记",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "原始资料 22 篇",
+      "pass": true,
+      "detail": "22 篇"
+    },
+    {
+      "check": "结构化数据集存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "记录数 >= 18 且与 meta.record_count 一致",
+      "pass": true,
+      "detail": "18 条 / meta 18"
+    },
+    {
+      "check": "点位区域均已标注（有确定位置）",
+      "pass": true,
+      "detail": "未标注 0 条"
+    },
+    {
+      "check": "id 唯一",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "必需字段齐全",
+      "pass": true,
+      "detail": "{'id': 0, 'name': 0, 'address': 0, 'district': 0, 'avg_price': 0, 'flavor': 0, 'taste_tags': 0, 'background': 0, 'category': 0, 'source_urls': 0, 'confidence': 0, 'desensitized': 0}"
+    },
+    {
+      "check": "avg_price 为数值或 null",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "source_urls 为列表",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "来源 URL 可追溯到 manifest",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "数据集中无11位手机号",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "数据集中无座机号",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "数据集中无邮箱",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "脱敏标记存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "质检报告存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "产出 food_dataset.csv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "产出 food_dataset.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "匹配打分结果存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "记录了降级/后端信息",
+      "pass": true,
+      "detail": "llm=ok, embed=tfidf_svd(char_wb2-4, dim=49, seed=42)"
+    },
+    {
+      "check": "地图使用腾讯地图 GL JS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "地图密钥代理占位符保留",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "地图前端无 key 参数",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "地图含点位与路线",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "风味分布图存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "本轮打分结果存在",
+      "pass": true,
+      "detail": "47 条"
+    },
+    {
+      "check": "7 项必含字段齐全",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "关键理由/扣分点/规则依据非空",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "本轮调用本地大模型",
+      "pass": true,
+      "detail": "llm=ok, calls=4"
+    },
+    {
+      "check": "本轮记录生效阈值与权重",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "阈值真正参与筛选",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "榜单按总分降序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "本轮嵌入模型已持久化",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "本轮复现元数据存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "扣分损失闭环 / 模型原样 / 榜单合格三项自检通过",
+      "pass": true,
+      "detail": "{'deduction_identity': True, 'llm_output_verbatim': True, 'top_all_qualified': True}"
+    },
+    {
+      "check": "关键匹配理由不含模型理由原文",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "产出 taste_match_result.csv",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "产出 taste_match_result.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "报告含模型原始输出（原样）小节",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "规则敏感性验证存在且模型数据未变",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "敏感性验证规则文件齐备",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "报告 对照实验报告.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "报告 美食文化介绍.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "报告 参考文献.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "报告 流程与合规说明.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "报告 口味匹配打分流程说明.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "报告 规则敏感性验证.md",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

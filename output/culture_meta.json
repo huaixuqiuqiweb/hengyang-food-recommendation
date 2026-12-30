@@ -1,0 +1,11 @@
+{
+  "vision_status": "ok",
+  "backend": "ollama/qwen3.5:9b @ http://127.0.0.1:11434",
+  "chart": "D:\\去ai特征项目\\美食\\output\\风味分布图.png",
+  "vision_desc_chars": 182,
+  "intro_chars": 673,
+  "point_count": 6,
+  "area_count": 6,
+  "source": "D:\\去ai特征项目\\美食\\output\\personal_match_result.json",
+  "time": "2026-12-30 00:12:28"
+}

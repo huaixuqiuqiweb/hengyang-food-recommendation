@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衡阳美食地图 · 有确定位置的类别点位与推荐游览路线</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;font-family:-apple-system,"Microsoft YaHei",sans-serif;color:#2b2320;background:#faf6f0}
+  #wrap{display:flex;height:100vh}
+  #side{width:360px;flex-shrink:0;overflow-y:auto;background:#fffdf9;border-right:1px solid #e8ded0;padding:18px 16px;box-sizing:border-box}
+  #map{flex:1;height:100vh}
+  h1{font-size:20px;margin:0 0 6px;color:#8c2f1d}
+  .sub{font-size:12px;color:#8a7c6e;line-height:1.7;margin-bottom:12px}
+  .card{border:1px solid #eee2d2;border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer;background:#fff;transition:.15s}
+  .card:hover{border-color:#c9552f;box-shadow:0 3px 12px rgba(170,70,30,.13);transform:translateY(-1px)}
+  .card.dim{opacity:.28}
+  .rk{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;color:#fff;font-size:11px;margin-right:6px}
+  .nm{font-weight:600;font-size:13px}
+  .ln{font-size:11px;color:#7d6f61;margin-top:3px;line-height:1.55}
+  .tag{display:inline-block;background:#f6e9d8;color:#98552c;border-radius:4px;padding:1px 6px;font-size:11px;margin-right:4px}
+  .route{background:#fbf1e5;border-left:3px solid #c9552f;padding:10px 12px;font-size:12px;line-height:1.9;border-radius:0 8px 8px 0;margin:10px 0}
+  .note{font-size:11px;color:#9a8b7c;line-height:1.7;border-top:1px dashed #e2d5c4;padding-top:12px;margin-top:14px}
+  .lg{font-size:11px;color:#7d6f61;margin:10px 0 4px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+  .sect{font-size:13px;font-weight:700;color:#8c2f1d;margin:14px 0 6px}
+  .grp{font-size:12px;font-weight:700;color:#8c2f1d;margin:12px 0 6px;padding:4px 8px;background:#f6e9d8;border-radius:6px}
+  .cnt{float:right;color:#98552c;font-weight:400}
+  .legend{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+  .lgi{font-size:11px;border:1px solid #eee2d2;border-radius:14px;padding:3px 9px;cursor:pointer;background:#fff;color:#7d6f61}
+  .lgi:hover{border-color:#c9552f}
+  .lgi.on{border-color:#c9552f;background:#fbf1e5;color:#8c2f1d;font-weight:700}
+  .chart{width:100%;border:1px solid #eee2d2;border-radius:8px;margin-top:6px;display:block}
+</style>
+<!-- 合规默认场景：密钥由 WorkBuddy 本地代理托管，前端不携带 key -->
+<script type="text/javascript">
+  window._TMapSecurityConfig = {
+    serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__',
+  };
+</script>
+<script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+</head>
+<body>
+<div id="wrap">
+  <div id="side">
+    <h1>衡阳美食地图</h1>
+    <div class="sub">有确定位置的类别点位 · 推荐游览路线<br>生成时间：2026-12-30 10:08:41 ｜ 点位 18 个 / 4 类<br>数据源：food_dataset.json（仅区域已标注 records）＋ personal_match_result.json（仅路线）</div>
+    <div class="sect">类别图例（点击聚焦 / 再点取消）</div>
+    <div class="legend" id="legend"></div>
+    <div class="lg"><span class="dot" style="background:#e07b39"></span>推荐游览路线（与类别点位独立）　<span class="dot" style="background:#2e8b57"></span>起点　<span class="dot" style="background:#2c5aa0"></span>终点</div>
+    <div class="route"><b>推荐游览路线（按综合评分从高到低）</b><br><b>起点</b>：1. 紫竹林卤粉（雁峰区）<br><b>途经</b>（1 个）：2. 华新胖子鱼粉(衡阳总店)<br><b>终点</b>：3. 322猪肉米粉铺（蒸湘区）<br><b>连接顺序</b>：1. 紫竹林卤粉 → 2. 华新胖子鱼粉(衡阳总店) → 3. 322猪肉米粉铺<br>共 3 个点位 / 2 段连接；橙色折线独立于类别点位，仅作推荐路线示意。</div>
+    <div class="sect">点位清单（按真实类别分组，共 18 个）</div>
+    <div id="cards"><div class="grp">米粉<span class="cnt">7 个</span></div>
+<div class="card" data-seq="1" data-cat="米粉"><span class="rk" style="background:#c0392b">1</span><span class="nm">华新胖子鱼粉(衡阳总店)</span><div class="ln"><span class="tag">米粉</span><span class="tag">蒸湘区</span>人均 ¥20.0 ｜ 鲜辣浓汤、鱼汤奶白醇厚鲜而不腥，活鱼现杀现煮</div></div>
+<div class="card" data-seq="2" data-cat="米粉"><span class="rk" style="background:#c0392b">2</span><span class="nm">杨福桥鱼粉</span><div class="ln"><span class="tag">米粉</span><span class="tag">珠晖区</span>人均 ¥17.0 ｜ 雄鱼头粉浓鲜厚重、汤色奶白；草鱼粉清爽滑嫩、</div></div>
+<div class="card" data-seq="3" data-cat="米粉"><span class="rk" style="background:#c0392b">3</span><span class="nm">彭海军鱼粉</span><div class="ln"><span class="tag">米粉</span><span class="tag">蒸湘区</span>人均 ¥24.0 ｜ 鱼肉大块、无土腥味，汤浓味鲜</div></div>
+<div class="card" data-seq="4" data-cat="米粉"><span class="rk" style="background:#c0392b">4</span><span class="nm">紫竹林卤粉</span><div class="ln"><span class="tag">米粉</span><span class="tag">雁峰区</span>人均 ¥12.0 ｜ 卤香浓郁、卤水拌粉超入味，米粉滑嫩，卤香扑鼻</div></div>
+<div class="card" data-seq="5" data-cat="米粉"><span class="rk" style="background:#c0392b">5</span><span class="nm">322猪肉米粉铺</span><div class="ln"><span class="tag">米粉</span><span class="tag">蒸湘区</span>人均 ¥17.0 ｜ 整鸡高汤鲜香浓郁，粉条弹牙细腻，当日鲜猪肉码</div></div>
+<div class="card" data-seq="6" data-cat="米粉"><span class="rk" style="background:#c0392b">6</span><span class="nm">生汆记</span><div class="ln"><span class="tag">米粉</span><span class="tag">雁峰区</span>人均 ¥16.0 ｜ 鲜肉现烫、汤底清爽鲜甜</div></div>
+<div class="card" data-seq="7" data-cat="米粉"><span class="rk" style="background:#c0392b">7</span><span class="nm">胡氏水粉</span><div class="ln"><span class="tag">米粉</span><span class="tag">衡阳县</span>人均 ¥11.0 ｜ 现制现卖，细长绵滑又不失筋道，微酸本味，原生</div></div>
+<div class="grp">土菜<span class="cnt">7 个</span></div>
+<div class="card" data-seq="8" data-cat="土菜"><span class="rk" style="background:#2e8b57">8</span><span class="nm">仁和饭庄</span><div class="ln"><span class="tag">土菜</span><span class="tag">南岳区</span>人均 ¥63.0 ｜ 衡东脆肚香辣脆爽、南岳豆腐煲嫩滑入味，三十年</div></div>
+<div class="card" data-seq="9" data-cat="土菜"><span class="rk" style="background:#2e8b57">9</span><span class="nm">丽君饭店(庙西街)</span><div class="ln"><span class="tag">土菜</span><span class="tag">南岳区</span>人均 ¥49.0 ｜ 未获取</div></div>
+<div class="card" data-seq="10" data-cat="土菜"><span class="rk" style="background:#2e8b57">10</span><span class="nm">伟哥土菜馆</span><div class="ln"><span class="tag">土菜</span><span class="tag">雁峰区</span>人均 ¥62.0 ｜ 酒糟凤爪甜辣可口、酒糟香气扑鼻，酸萝卜炒鸡香</div></div>
+<div class="card" data-seq="12" data-cat="土菜"><span class="rk" style="background:#2e8b57">12</span><span class="nm">绿草地·湘菜</span><div class="ln"><span class="tag">土菜</span><span class="tag">蒸湘区</span>人均 ¥45.0 ｜ 柠檬酸菜鱼酸辣开胃，米粉现煮口感劲道，鱼汤小</div></div>
+<div class="card" data-seq="13" data-cat="土菜"><span class="rk" style="background:#2e8b57">13</span><span class="nm">衡地道·三菜一汤</span><div class="ln"><span class="tag">土菜</span><span class="tag">蒸湘区</span>人均 ¥60.0 ｜ 招牌汤品鲜美温润，菜品现点现炒锅气四溢，衡阳</div></div>
+<div class="card" data-seq="15" data-cat="土菜"><span class="rk" style="background:#2e8b57">15</span><span class="nm">萧家大灶头</span><div class="ln"><span class="tag">土菜</span><span class="tag">南岳区</span>人均 ¥55.0 ｜ 山珍焖驴筋鲜香浓郁、驴筋筋道</div></div>
+<div class="card" data-seq="17" data-cat="土菜"><span class="rk" style="background:#2e8b57">17</span><span class="nm">缘老湘食(先锋路店)</span><div class="ln"><span class="tag">土菜</span><span class="tag">雁峰区</span>人均 ¥56.0 ｜ 香辣猪尾弹嫩脆爽、蒜香入味，二十年街坊老店</div></div>
+<div class="grp">夜宵<span class="cnt">3 个</span></div>
+<div class="card" data-seq="11" data-cat="夜宵"><span class="rk" style="background:#8e44ad">11</span><span class="nm">小丹家口味菜</span><div class="ln"><span class="tag">夜宵</span><span class="tag">蒸湘区</span>人均 ¥99.0 ｜ 蒜蓉味超浓郁、罗氏虾鲜嫩爽滑，小龙虾香辣</div></div>
+<div class="card" data-seq="16" data-cat="夜宵"><span class="rk" style="background:#8e44ad">16</span><span class="nm">定师傅烧烤(金钟购物公园店)</span><div class="ln"><span class="tag">夜宵</span><span class="tag">雁峰区</span>人均 ¥58.0 ｜ 烧烤外焦里嫩、酱香浓郁，现穿现烤香气四溢</div></div>
+<div class="card" data-seq="18" data-cat="夜宵"><span class="rk" style="background:#8e44ad">18</span><span class="nm">小丹家龙虾馆</span><div class="ln"><span class="tag">夜宵</span><span class="tag">蒸湘区</span>人均 ¥98.0 ｜ 油焖小龙虾个头大肉质鲜嫩饱满，蒜蓉罗氏虾现称</div></div>
+<div class="grp">素食<span class="cnt">1 个</span></div>
+<div class="card" data-seq="14" data-cat="素食"><span class="rk" style="background:#16a085">14</span><span class="nm">福缘素斋堂</span><div class="ln"><span class="tag">素食</span><span class="tag">南岳区</span>人均 ¥84.0 ｜ 清香鲜嫩，以素仿荤达到以假乱真，清淡本味</div></div></div>
+    <div class="note"><b>合规与精度说明</b><br>
+      底图采用腾讯地图 GL JS，坐标系 GCJ-02，密钥经本地代理托管、前端不暴露；未使用任何境外地图服务或第三方瓦片。<br>
+      点位坐标取自 food_dataset.json 的 lat/lng，其 geo_precision 全为「行政区中心近似(GCJ-02)」；
+      为消除重叠，对极近距离点位做了确定性示意性分散（11 个），原始坐标保留在结果数据 orig_lat/orig_lng 中，
+      <b>不是门店门牌精确定位</b>，不作为导航终点；按「只要有确定位置的」口径，仅展示 district 已标注、可归属到具体行政区的点位；33 条区域未标注者与 2 条人工核验剔除项（共 35 条）已与数据源同步剔除，未按市中心近似展示、未做推测填充。<br>
+      名称、类别、区域、价格、口味与风土背景均取自现有数据集，未编造；来源见 source_urls 字段。<br>
+      配图（本地绘制）：<img class="chart" src="风味分布图.png" alt="风味—价格分布图"></div>
+  </div>
+  <div id="map"></div>
+</div>
+<script>
+const SHOPS = [{"seq": 1, "id": "HY001", "cat": "米粉", "color": "#c0392b", "name": "华新胖子鱼粉(衡阳总店)", "name_h": "华新胖子鱼粉(衡阳总店)", "district": "蒸湘区", "district_h": "蒸湘区", "address_h": "蒸湘区白云路与紫云北街交叉口金星小区门面1号（国大药房旁）", "flavor_h": "鲜辣浓汤、鱼汤奶白醇厚鲜而不腥，活鱼现杀现煮，甄选渣江细粉细软爽滑吸汤", "background_h": "以猪头肉、鸡爪、雄鱼等遵循大火沸煮1小时、中火焖熬4小时、小火慢煨3小时共八小时熬制浓汤，采用敞开式厨房；所用地道渣江细粉出自衡阳县，渣江米粉为当地标志性美食，十八道古法工序、2022年列入「湖南老字号」名录", "avg_price": 20.0, "lat": 26.889, "lng": 112.563, "orig_lat": 26.889, "orig_lng": 112.563, "dispersed": false, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 7}, {"seq": 2, "id": "HY003", "cat": "米粉", "color": "#c0392b", "name": "杨福桥鱼粉", "name_h": "杨福桥鱼粉", "district": "珠晖区", "district_h": "珠晖区", "address_h": "珠晖区苗圃广场边、保卫里附近（出门即苗圃公园，距建湘约一公里；无门牌）", "flavor_h": "雄鱼头粉浓鲜厚重、汤色奶白；草鱼粉清爽滑嫩、汤清味鲜；生汆肉蛋粉温润家常", "background_h": "雄鱼头粉以鲜活雄鱼头煎香后加姜片、湖之酒焖煮再冲入高汤慢熬；湖之酒古称酃酒，是衡阳菜「三件宝」之一的地方名酒，西渡湖之酒为国家地理标志保护产品；保卫里是衡阳抗战历史见证地之一", "avg_price": null, "lat": 26.9026, "lng": 112.6238, "orig_lat": 26.9026, "orig_lng": 112.6238, "dispersed": false, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 2}, {"seq": 3, "id": "HY006", "cat": "米粉", "color": "#c0392b", "name": "彭海军鱼粉", "name_h": "彭海军鱼粉", "district": "蒸湘区", "district_h": "蒸湘区", "address_h": "蒸湘区白云路与紫云北街交叉口一带（与华新胖子鱼粉相邻；无独立门牌）", "flavor_h": "鱼肉大块、无土腥味，汤浓味鲜", "background_h": "衡阳鱼粉为本地特色早餐与「粉三绝」之一；曾入围大众点评2024年「必吃榜」的街头烟火小店", "avg_price": null, "lat": 26.892824, "lng": 112.563009, "orig_lat": 26.891, "orig_lng": 112.565, "dispersed": true, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 4}, {"seq": 4, "id": "HY007", "cat": "米粉", "color": "#c0392b", "name": "紫竹林卤粉", "name_h": "紫竹林卤粉", "district": "雁峰区", "district_h": "雁峰区", "address_h": "衡阳火车站旁起家（1995年首家店）；政府公开清单列为雁峰区特色食品，无街道门牌", "flavor_h": "卤香浓郁、卤水拌粉超入味，米粉滑嫩，卤香扑鼻", "background_h": "由桂林米粉改良而来，加重卤汁酱香口味、增加卤水用量，是衡阳借「外来粉」丰富本土餐饮文化的代表；紫竹林卤粉列入政府公开的雁峰区特色食品清单", "avg_price": 12.0, "lat": 26.8772, "lng": 112.5984, "orig_lat": 26.8772, "orig_lng": 112.5984, "dispersed": false, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 4}, {"seq": 5, "id": "HY011", "cat": "米粉", "color": "#c0392b", "name": "322猪肉米粉铺", "name_h": "322猪肉米粉铺", "district": "蒸湘区", "district_h": "蒸湘区", "address_h": "蒸湘区解放大道43号322室（src_12 另记「蒸湘区林隐假日大酒店附近」）", "flavor_h": "整鸡高汤鲜香浓郁，粉条弹牙细腻，当日鲜猪肉码料厚足", "background_h": "连锁粉店，开放式厨房，店内老照片与方言标语讲述衡阳故事；杀猪粉由郴州杀猪粉改良为柴土灶大锅烹煮，融入衡阳传统「杀年猪」民俗；湖南卫视专访品牌", "avg_price": 17.0, "lat": 26.8902, "lng": 112.567, "orig_lat": 26.8902, "orig_lng": 112.567, "dispersed": false, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 6}, {"seq": 6, "id": "HY018", "cat": "米粉", "color": "#c0392b", "name": "生汆记", "name_h": "生汆记", "district": "雁峰区", "district_h": "雁峰区", "address_h": "雁峰区环城南路（2026必吃榜分店名「环城南路店」；无门牌）", "flavor_h": "鲜肉现烫、汤底清爽鲜甜", "background_h": "生汆讲究快，沸水一烫使肉末与鸡蛋保留鲜嫩；生汆粉与鱼粉、杀猪粉并称衡阳「粉三绝」，清淡口优先选生汆粉、鸡汤粉", "avg_price": null, "lat": 26.872856, "lng": 112.598676, "orig_lat": 26.876, "orig_lng": 112.5984, "dispersed": true, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 3}, {"seq": 7, "id": "HY024", "cat": "米粉", "color": "#c0392b", "name": "胡氏水粉", "name_h": "胡氏水粉", "district": "衡阳县", "district_h": "衡阳县", "address_h": "衡阳县渣江镇（早餐店，仅一个门面、9张四人长条方桌；无门牌）", "flavor_h": "现制现卖，细长绵滑又不失筋道，微酸本味，原生态不添加", "background_h": "百年老店、渣江水粉最正宗传承之一，也是渣江镇硕果仅存的一家；核心工艺为米浆发酵（依季节发酵一天至一星期），全流程多达18道且一半在现制现卖中完成，原料必须是储存到当年七八月份后的早稻粳米；清末《衡阳县志》载「渣江米粉色鲜而味美，食之者众多，为西乡一绝」，传承人为衡阳市非遗渣江水粉制作技艺县级代表性传承人；成品只能保存两三个小时，运输保存不易", "avg_price": null, "lat": 26.9596, "lng": 112.4684, "orig_lat": 26.9596, "orig_lng": 112.4684, "dispersed": false, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 1}, {"seq": 8, "id": "HY027", "cat": "土菜", "color": "#2e8b57", "name": "仁和饭庄", "name_h": "仁和饭庄", "district": "南岳区", "district_h": "南岳区", "address_h": "南岳区南岳大庙店（南岳商圈；无门牌）", "flavor_h": "衡东脆肚香辣脆爽、南岳豆腐煲嫩滑入味，三十年老店家常本味", "background_h": "湘菜经典，始于1983年，三十年的家常菜馆；南岳衡山为五岳之一、佛道并存，南岳素食由斋席发展演变、特色素食始于东晋，衡阳有「中国素食之乡」金字招牌", "avg_price": 63.0, "lat": 27.2408, "lng": 112.7296, "orig_lat": 27.2408, "orig_lng": 112.7296, "dispersed": false, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 2}, {"seq": 9, "id": "HY029", "cat": "土菜", "color": "#2e8b57", "name": "丽君饭店(庙西街)", "name_h": "丽君饭店(庙西街)", "district": "南岳区", "district_h": "南岳区", "address_h": "南岳区庙西街（必比登标注）；2026必吃榜分店名为「游客服务中心店」", "flavor_h": "未获取", "background_h": "南岳大庙位于衡山山脚，为中国南方最大古建筑群之一、儒释道三教共存典范，被誉为「江南第一庙」；春节前后南岳庙会举办传灯供灯、火灯巡游、舞龙灯等节俗，祝融小镇设有庙会小吃城", "avg_price": null, "lat": 27.235656, "lng": 112.730676, "orig_lat": 27.2388, "orig_lng": 112.7304, "dispersed": true, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 2}, {"seq": 10, "id": "HY034", "cat": "土菜", "color": "#2e8b57", "name": "伟哥土菜馆", "name_h": "伟哥土菜馆", "district": "雁峰区", "district_h": "雁峰区", "address_h": "雁峰区市府路店（中山南路一带，距市中心4.1km；无门牌）", "flavor_h": "酒糟凤爪甜辣可口、酒糟香气扑鼻，酸萝卜炒鸡香辣开胃", "background_h": "衡阳地处盆地凹形中心，春冬湿冷、夏秋炎热，形成无辣不欢的饮食习惯；衡阳菜精髓更在「入味」，独特「小炒熬」讲究香入髓、味入骨", "avg_price": 62.0, "lat": 26.8768, "lng": 112.596, "orig_lat": 26.8768, "orig_lng": 112.596, "dispersed": false, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 4}, {"seq": 11, "id": "HY037", "cat": "夜宵", "color": "#8e44ad", "name": "小丹家口味菜", "name_h": "小丹家口味菜", "district": "蒸湘区", "district_h": "蒸湘区", "address_h": "蒸湘区华兴街道长丰大道8号紫御华府", "flavor_h": "蒜蓉味超浓郁、罗氏虾鲜嫩爽滑，小龙虾香辣", "background_h": "衡阳夜宵有小龙虾、水煮鸡、清水唆螺等名吃；市府路、雁鸣溪夜市等为本地小炒与夜宵街区", "avg_price": 99.0, "lat": 26.886256, "lng": 112.564476, "orig_lat": 26.8894, "orig_lng": 112.5642, "dispersed": true, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 2}, {"seq": 12, "id": "HY038", "cat": "土菜", "color": "#2e8b57", "name": "绿草地·湘菜", "name_h": "绿草地·湘菜", "district": "蒸湘区", "district_h": "蒸湘区", "address_h": "蒸湘区衡成天虹店（2026必吃榜分店名；无门牌）", "flavor_h": "柠檬酸菜鱼酸辣开胃，米粉现煮口感劲道，鱼汤小火慢熬鲜辣醇厚", "background_h": "首创「透明厨房」/「明厨现炒」引来全国同行竞相效仿，是衡阳菜创新基因与连锁扩张代表；衡阳菜融合川菜麻辣、粤菜鲜嫩等优点不断推陈出新", "avg_price": null, "lat": 26.892582, "lng": 112.566733, "orig_lat": 26.8898, "orig_lng": 112.5646, "dispersed": true, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 4}, {"seq": 13, "id": "HY039", "cat": "土菜", "color": "#2e8b57", "name": "衡地道·三菜一汤", "name_h": "衡地道·三菜一汤", "district": "蒸湘区", "district_h": "蒸湘区", "address_h": "蒸湘区长丰大道锦绣湘城旁（长丰店，华新开发区）", "flavor_h": "招牌汤品鲜美温润，菜品现点现炒锅气四溢，衡阳家常本味", "background_h": "隐藏在居民楼下的衡阳家常菜馆；「三菜一汤儿时香，肉鱼豆腐蛋开汤」；衡东脆肚讲究现点现炒与「脆」字", "avg_price": 60.0, "lat": 26.891816, "lng": 112.569425, "orig_lat": 26.8902, "orig_lng": 112.565, "dispersed": true, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 3}, {"seq": 14, "id": "HY041", "cat": "素食", "color": "#16a085", "name": "福缘素斋堂", "name_h": "福缘素斋堂", "district": "南岳区", "district_h": "南岳区", "address_h": "南岳区（南岳斋席传统技艺项目保护单位；无街道门牌）", "flavor_h": "清香鲜嫩，以素仿荤达到以假乱真，清淡本味", "background_h": "南岳斋席传统技艺（非遗）：南岳佛道并存、主张不杀生以素食，斋席用植物油及茄类、豆类、面粉、莲藕、萝卜、瓜菜经煮蒸炒炸仿制成鸡鱼肉蛋；菜品有数字系列（一品香、二度梅、三鲜汤、四季青、五灯会、六子连、七层楼、八大碗、九如意、十样景）与佛理系列（皆大欢喜、顽石点头、磨砖成镜、麻姑庆寿）等60多个菜谱；每逢初一、十五或赶八月当地居民多食素斋拜山神；项目保护单位为南岳区福缘素斋堂", "avg_price": null, "lat": 27.243582, "lng": 112.732933, "orig_lat": 27.2408, "orig_lng": 112.7308, "dispersed": true, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 2}, {"seq": 15, "id": "HY043", "cat": "土菜", "color": "#2e8b57", "name": "南岳大灶头", "name_h": "南岳大灶头", "district": "南岳区", "district_h": "南岳区", "address_h": "南岳区（原文未给出街道门牌）", "flavor_h": "山珍焖驴筋鲜香浓郁、驴筋筋道", "background_h": "雁鹅菌又名寒菌，生长在高山气温较低地带的马尾松林中，是典型「山珍」；南岳餐饮店所用鸡绝大部分为山林散养走地鸡、三黄鸡；南岳大庙周边冬至有腌制风干鸡鸭鱼肉以备过年的节俗", "avg_price": null, "lat": 27.238138, "lng": 112.727858, "orig_lat": 27.2388, "orig_lng": 112.7316, "dispersed": true, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 1}, {"seq": 16, "id": "HY052", "cat": "夜宵", "color": "#8e44ad", "name": "定师傅烧烤(金钟购物公园店)", "name_h": "定师傅烧烤(金钟购物公园店)", "district": "雁峰区", "district_h": "雁峰区", "address_h": "雁峰区金钟购物公园店（2026必吃榜分店名；无门牌）", "flavor_h": "烧烤外焦里嫩、酱香浓郁，现穿现烤香气四溢", "background_h": "金钟大雁城——弘阳广场商圈为衡阳小炒美食街区之一；衡山豆腐煲为南岳衡山一带特色菜", "avg_price": 58.0, "lat": 26.878382, "lng": 112.600933, "orig_lat": 26.8756, "orig_lng": 112.5988, "dispersed": true, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 1}, {"seq": 17, "id": "HY053", "cat": "土菜", "color": "#2e8b57", "name": "缘老湘食(先锋路店)", "name_h": "缘老湘食(先锋路店)", "district": "雁峰区", "district_h": "雁峰区", "address_h": "雁峰区云台观1号（先锋路店，中山南路）", "flavor_h": "香辣猪尾弹嫩脆爽、蒜香入味，二十年街坊老店", "background_h": "中山南路一带的街坊老店；衡阳菜以「鲜香辣」为主要特点，精髓在「入味」", "avg_price": 56.0, "lat": 26.873821, "lng": 112.602625, "orig_lat": 26.876, "orig_lng": 112.5992, "dispersed": true, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 1}, {"seq": 18, "id": "HY054", "cat": "夜宵", "color": "#8e44ad", "name": "小丹家龙虾馆", "name_h": "小丹家龙虾馆", "district": "蒸湘区", "district_h": "蒸湘区", "address_h": "蒸湘区长丰大道8号东方明珠4号楼", "flavor_h": "油焖小龙虾个头大肉质鲜嫩饱满，蒜蓉罗氏虾现称现做，芥末花螺新鲜有嚼劲", "background_h": "小龙虾是衡阳夜宵名吃之一；与「小丹家口味菜」地址不同，按连锁分店口径分别保留", "avg_price": 98.0, "lat": 26.887456, "lng": 112.566876, "orig_lat": 26.8906, "orig_lng": 112.5666, "dispersed": true, "geo_precision": "行政区中心近似(GCJ-02)", "source_count": 1}];
+const ROUTE = [{"id": "HY007", "name": "紫竹林卤粉", "name_h": "紫竹林卤粉", "lat": 26.8772, "lng": 112.5984, "total_score": 70.73, "district_h": "雁峰区", "cat": "米粉", "seq": 1, "role": "起点"}, {"id": "HY001", "name": "华新胖子鱼粉(衡阳总店)", "name_h": "华新胖子鱼粉(衡阳总店)", "lat": 26.889, "lng": 112.563, "total_score": 47.7, "district_h": "蒸湘区", "cat": "米粉", "seq": 2, "role": "途经"}, {"id": "HY011", "name": "322猪肉米粉铺", "name_h": "322猪肉米粉铺", "lat": 26.8902, "lng": 112.567, "total_score": 24.76, "district_h": "蒸湘区", "cat": "米粉", "seq": 3, "role": "终点"}];
+const CATS = [{"name": "米粉", "color": "#c0392b", "count": 7}, {"name": "土菜", "color": "#2e8b57", "count": 7}, {"name": "夜宵", "color": "#8e44ad", "count": 3}, {"name": "素食", "color": "#16a085", "count": 1}];
+function pinSvg(color, text) {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">'
+    + '<path d="M14 0C7 0 1.5 5.5 1.5 12.5c0 8.5 12.5 23.5 12.5 23.5s12.5-15 12.5-23.5C26.5 5.5 21 0 14 0z" fill="' + color + '" stroke="#ffffff" stroke-width="1.2"/>'
+    + '<circle cx="14" cy="12.5" r="8.6" fill="#ffffff"/>'
+    + '<text x="14" y="16.3" text-anchor="middle" font-size="10" font-weight="bold" fill="' + color + '" font-family="Arial">' + text + '</text></svg>';
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+const map = new TMap.Map('map', { zoom: 11, center: new TMap.LatLng(26.8930, 112.5720) });
+const styles = {};
+SHOPS.forEach(s => {
+  styles['s' + s.seq] = new TMap.MarkerStyle({
+    width: 28, height: 36, anchor: {x:14,y:36}, src: pinSvg(s.color, s.seq)
+  });
+});
+const markers = new TMap.MultiMarker({
+  map, styles,
+  geometries: SHOPS.map(s => ({ id: String(s.seq), styleId: 's' + s.seq,
+                                position: new TMap.LatLng(s.lat, s.lng) }))
+});
+// 名称标注只给路线点位，避免全量点位文字堆叠
+const labels = new TMap.MultiLabel({
+  map, styles: { lb: new TMap.LabelStyle({ color:'#8c2f1d', size:12,
+    offset:{x:0,y:-40}, angle:0, alignment:'center', verticalAlignment:'middle' }) },
+  geometries: ROUTE.map((r,i) => ({ id:'l'+i, styleId:'lb',
+    position:new TMap.LatLng(r.lat,r.lng),
+    content: r.seq + '. ' + r.name + (r.role === '起点' ? ' 【起】' : (r.role === '终点' ? ' 【终】' : '')) }))
+});
+const line = new TMap.MultiPolyline({
+  map, styles: { rt: new TMap.PolylineStyle({ color:'#e07b39', width:5,
+    borderWidth:2, borderColor:'#ffffff', lineCap:'round' }) },
+  geometries: [{ id:'route', styleId:'rt', paths: ROUTE.map(r=>new TMap.LatLng(r.lat,r.lng)) }]
+});
+const info = new TMap.InfoWindow({ map, position: new TMap.LatLng(26.8930,112.5720),
+  offset:{x:0,y:-36}, enableCustom:false });
+info.close();
+function infoHtml(s) {
+  const price = s.avg_price == null ? '未获取' : '¥' + s.avg_price;
+  return '<div style="font-size:13px;line-height:1.7;padding:4px 6px;max-width:280px">'
+    + '<b>' + s.seq + '. ' + s.name_h + '</b><br>'
+    + '类别：<span style="color:' + s.color + '">● ' + s.cat + '</span> ｜ ' + s.district_h + '<br>'
+    + '人均：' + price + '<br>口味：' + s.flavor_h + '<br>地址：' + s.address_h + '<br>'
+    + '<span style="color:#7d6f61">风土：' + s.background_h.slice(0,90) + '</span><br>'
+    + '<span style="color:#9a8b7c">来源 ' + s.source_count + ' 条 ｜ 坐标：'
+    + (s.dispersed ? '示意性分散（原 ' + s.orig_lat + ', ' + s.orig_lng + '）' : '行政区中心近似') + '</span></div>';
+}
+function openAt(s) {
+  map.easeTo({ center:new TMap.LatLng(s.lat,s.lng), zoom:14 }, {duration:600});
+  info.setPosition(new TMap.LatLng(s.lat,s.lng));
+  info.setContent(infoHtml(s));
+  info.open();
+}
+markers.on('click', evt => { openAt(SHOPS[Number(evt.geometry.id)-1]); });
+document.querySelectorAll('.card').forEach(el=>el.addEventListener('click',()=>{
+  openAt(SHOPS[Number(el.dataset.seq)-1]);
+}));
+// 类别图例：聚焦 + 侧栏高亮（只用 DOM 与已验证的 easeTo，不依赖未确认的图层显隐 API）
+const lg = document.getElementById('legend');
+CATS.forEach(c => {
+  const b = document.createElement('span');
+  b.className = 'lgi'; b.dataset.cat = c.name;
+  b.innerHTML = '<span class="dot" style="background:' + c.color + '"></span>' + c.name + ' ' + c.count;
+  b.addEventListener('click', () => {
+    const on = !b.classList.contains('on');
+    document.querySelectorAll('.lgi').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.card').forEach(x=>x.classList.remove('dim'));
+    if (!on) return;
+    b.classList.add('on');
+    document.querySelectorAll('.card').forEach(x=>{ if (x.dataset.cat !== c.name) x.classList.add('dim'); });
+    const g = SHOPS.filter(s=>s.cat===c.name);
+    const lat = g.reduce((a,s)=>a+s.lat,0)/g.length, lng = g.reduce((a,s)=>a+s.lng,0)/g.length;
+    map.easeTo({ center:new TMap.LatLng(lat,lng), zoom:13 }, {duration:600});
+  });
+  lg.appendChild(b);
+});
+</script>
+</body>
+</html>

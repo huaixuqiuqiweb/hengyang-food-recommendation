@@ -1,0 +1,36 @@
+{
+  "_说明": "评分规则输入位：由用户提供，可整份替换；命令行用 --rules 指向自定义文件。所有权重之和会自动归一化。",
+  "rule_name": "示例规则：口味优先 + 性价比硬约束",
+  "weights": {
+    "taste_sim": 0.5,
+    "value_score": 0.3,
+    "rule_score": 0.2,
+    "llm_score": 0
+  },
+  "llm_weight_if_unavailable": 0.0,
+  "hard_filters": {
+    "max_avg_price": 60,
+    "exclude_tags": [
+      "高端宴请"
+    ],
+    "districts_allowlist": []
+  },
+  "thresholds": {
+    "min_taste_sim": 0.1,
+    "min_value_score": 0.3,
+    "high_value_label": 0.55,
+    "high_taste_label": 0.35
+  },
+  "topk": 12,
+  "rerank_pool": 20,
+  "embed": {
+    "method": "tfidf_svd",
+    "dim": 64,
+    "seed": 2024
+  },
+  "llm": {
+    "enabled": false,
+    "model": "qwen3.5:9b",
+    "base_url": "http://127.0.0.1:11434"
+  }
+}

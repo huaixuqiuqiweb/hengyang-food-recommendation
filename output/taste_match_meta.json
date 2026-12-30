@@ -1,0 +1,90 @@
+{
+  "run_time": "2026-12-29 10:59:29",
+  "profile": "D:\\去ai特征项目\\美食\\code\\config\\taste_profile.json",
+  "rules": "D:\\去ai特征项目\\美食\\code\\config\\scoring_rules.json",
+  "dataset": "D:\\去ai特征项目\\美食\\data\\processed\\food_dataset.json",
+  "seed": 42,
+  "embed_backend": "tfidf_svd(char_wb2-4, dim=49, seed=42)",
+  "llm_backend": "ollama/qwen3.5:9b @ http://127.0.0.1:11434",
+  "llm_status": "ok",
+  "llm_calls": 4,
+  "llm_seconds": 32.17,
+  "llm_assumption": "既定前提：会调用本地大模型；模型产出原样落盘，不改写/不润色/不优化/不美化/不补全/不重新组织",
+  "taste_sim_normalization": "minmax_over_candidates（打分算法层；原始余弦保留在 taste_sim_raw；不改动模型文件与模型输出）",
+  "weights_normalized": {
+    "taste_sim": 0.4,
+    "value_score": 0.25,
+    "rule_score": 0.15,
+    "llm_score": 0.2
+  },
+  "thresholds_effective": {
+    "min_taste_sim": 0.1,
+    "min_value_score": 0.55,
+    "high_value_label": 0.55,
+    "high_taste_label": 0.35
+  },
+  "thresholds_raw": {
+    "min_taste_sim": 0.1,
+    "min_value_score": 0.3,
+    "high_value_label": 0.55,
+    "high_taste_label": 0.35
+  },
+  "extra_gates_from_profile": {
+    "min_value_score": 0.55
+  },
+  "hard_filters_effective": {
+    "max_avg_price": 60,
+    "exclude_tags": [
+      "高端宴请"
+    ],
+    "districts_allowlist": []
+  },
+  "budget_max": 60,
+  "price_sweet_spot": 18,
+  "rerank_pool": 20,
+  "topk": 12,
+  "total_records": 55,
+  "kept_after_hard_filter": 49,
+  "dropped": 6,
+  "drop_reasons": [
+    {
+      "name": "仁和饭庄",
+      "reason": "人均 63.0 超出预算 60.0"
+    },
+    {
+      "name": "土菜研究院",
+      "reason": "人均 74.0 超出预算 60.0"
+    },
+    {
+      "name": "伟哥土菜馆",
+      "reason": "人均 62.0 超出预算 60.0"
+    },
+    {
+      "name": "小丹家口味菜",
+      "reason": "人均 99.0 超出预算 60.0"
+    },
+    {
+      "name": "后院有请",
+      "reason": "人均 102.0 超出预算 60.0"
+    },
+    {
+      "name": "小丹家龙虾馆",
+      "reason": "人均 98.0 超出预算 60.0"
+    }
+  ],
+  "qualified_count": 6,
+  "top_count": 6,
+  "threshold_relaxed": true,
+  "threshold_mode": "soft",
+  "threshold_shortfall": 6,
+  "self_check": {
+    "deduction_identity": true,
+    "llm_output_verbatim": true,
+    "top_all_qualified": true
+  },
+  "priced_records": 9,
+  "unit_price_records": 2,
+  "llm_scored_records": 20,
+  "elapsed_seconds": 32.42,
+  "reproduce_command": "python code/taste_match.py --profile code/config/taste_profile.json --rules code/config/scoring_rules.json --data data/processed/food_dataset.json"
+}
